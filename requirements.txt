@@ -1,0 +1,7 @@
+qdrant-client==1.21.0
+sentence-transformers==6.3.0
+pymupdf==2.3
+beautifulsoup4==4.15.0
+lxml==6.2.1
+openai
+python-dotenv
