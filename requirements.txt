@@ -5,3 +5,6 @@ beautifulsoup4==4.15.0
 lxml==6.2.1
 openai
 python-dotenv
+numpy
+rank-bm25==0.2.2
+snowballstemmer==3.2.1

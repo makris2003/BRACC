@@ -1,7 +1,9 @@
-import json, re, unicodedata
+import json, re, unicodedata, warnings
 from pathlib import Path
 import pymupdf
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, XMLParsedAsHTMLWarning
+
+warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
 
 RAW, OUT = Path("data/raw"), Path("data/processed/laws.jsonl")
 MAX_CHARS = 2000
@@ -12,7 +14,8 @@ DOCS = [
     {"id": "nis2-el", "file": "nis2_el.html", "source": "Οδηγία NIS2", "lang": "el",
      "url": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj?locale=el"},
     {"id": "n5160", "file": "n5160_2024.pdf", "source": "Ν. 5160/2024", "lang": "el",
-     "url": "https://cyber.gov.gr"},
+     "url": "https://cyber.gov.gr/wp-content/uploads/2024/12/"
+            "ENOTHTA_5_%CE%9D%CE%9F%CE%9C%CE%9F%CE%98%CE%95%CE%A3%CE%99%CE%91_fek_a_195_2024-5160-2024.pdf"},
 ]
 
 HEADING = re.compile(r"^(?:Άρθρο|Article)\s+(\d+)(?:\s+([Α-ΩΆΈΉΊΌΎΏ].*))?$")
@@ -23,8 +26,16 @@ def read_lines(path):
     """Γυρνά λίστα από (γραμμή, σελίδα). Στην HTML δεν υπάρχει σελίδα."""
     if path.suffix == ".pdf":
         rows = []
+        skipped = []
         for n, page in enumerate(pymupdf.open(path), start=1):
-            rows += [(l, n) for l in page.get_text().splitlines()]
+            text = page.get_text()
+            broken = sum(ch < " " and ch not in "\n\t\r" for ch in text)
+            if broken > 0.05 * len(text):                 # font χωρίς αντιστοίχιση: βγαίνουν σκουπίδια
+                skipped.append(n)
+                continue
+            rows += [(l, n) for l in text.splitlines() if not re.fullmatch(r"\s*9[89]\d\d\s*", l)]  # αριθμοί σελίδας ΦΕΚ
+        if skipped:
+            print(f"{path.name}: αγνοώ {len(skipped)} σελίδες που δεν διαβάζονται ({skipped[0]}-{skipped[-1]})")
     else:
         soup = BeautifulSoup(path.read_bytes(), "lxml")
         blocks = [p.get_text(" ", strip=True) for p in soup.find_all("p")]
@@ -33,6 +44,8 @@ def read_lines(path):
     for line, page in rows:
         line = unicodedata.normalize("NFC", line)         # ίδιος τόνος = ίδιος χαρακτήρας
         line = re.sub(r"\s+", " ", line).strip()
+        if line.startswith("Παραγγέλλομε τη δημοσίευση"):  # τέλος του νόμου, μετά είναι υπογραφές
+            break
         if line and not PAGE_HEADER.search(line):
             out.append((line, page))
     return out
@@ -56,10 +69,9 @@ def split_articles(rows):
             found.append(cur)
         elif cur:
             cur["lines"].append(line)
-    best = {}                                             # πίνακας περιεχομένων vs κείμενο:
-    for x in found:                                       # κρατάμε το μεγαλύτερο
-        if sum(map(len, x["lines"])) >= sum(map(len, best.get(x["ref"], {"lines": []})["lines"])):
-            best[x["ref"]] = x
+    best = {}                                             # ο πίνακας περιεχομένων προηγείται,
+    for x in found:                                       # άρα το κανονικό κείμενο είναι το τελευταίο
+        best[x["ref"]] = x
     return list(best.values())
 
 def pack(parts, limit):

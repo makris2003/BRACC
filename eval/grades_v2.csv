@@ -1,0 +1,155 @@
+﻿id;type;question;expected;answer;sources;correct;faithful;note
+q01;law_el;"Σε πόσο χρόνο αναφέρω ένα σημαντικό περιστατικό;";Έγκαιρη προειδοποίηση σε 24 ώρες, κοινοποίηση σε 72 ώρες, τελική έκθεση σε έναν μήνα από την κοινοποίηση. Εξαίρεση: οι πάροχοι υπηρεσιών εμπιστοσύνης κοινοποιούν σε 24 ώρες.;"Σύμφωνα με τις πηγές, ένα σημαντικό περιστατικό πρέπει να αναφερθεί χωρίς αδικαιολόγητη καθυστέρηση και συγκεκριμένα:
+
+- Εντός 24 ωρών από τη στιγμή που ο πάροχος υπηρεσιών το αντιλήφθηκε [1, 2, 4]
+- Συγκεκριμένα, αυτό αφορά την αρχική προειδοποίηση/κοινοποίηση του περιστατικού [4]
+
+Επιπλέον, για την πλήρη αναφορά απαιτούνται διαδοχικά βήματα εντός συγκεκριμένων προθεσμιών, αλλά η αρχική ειδοποίηση πρέπει να γίνει εντός 24 ωρών [3, 4].";"[1] Οδηγία NIS2 Άρθρο 23
+[2] Ν. 5160/2024 Άρθρο 16
+[3] Ν. 5160/2024 Άρθρο 16
+[4] Οδηγία NIS2 Άρθρο 23
+[5] Ν. 5160/2024 Άρθρο 16";0.5;0;Same mix-up as v1. Says there are more deadlines but does not give them.
+q02;law_el;"Τι μέτρα πρέπει να λάβει μια βασική οντότητα για να προστατεύσει τα συστήματά της;";Τεχνικά, επιχειρησιακά και οργανωτικά μέτρα: ανάλυση κινδύνου, χειρισμός περιστατικών, επιχειρησιακή συνέχεια, αλυσίδα εφοδιασμού, εκπαίδευση, κρυπτογραφία, έλεγχος πρόσβασης, MFA κ.ά.;"Σύμφωνα με τις πηγές, μια βασική οντότητα πρέπει να λάβει τα ακόλουθα μέτρα για την προστασία των συστημάτων της:
+
+1. Να εφαρμόσει κατάλληλα και αναλογικά τεχνικά, επιχειρησιακά και οργανωτικά μέτρα [1][2].
+2. Τα μέτρα αυτά πρέπει να:
+   - Αντιμετωπίζουν τους κινδύνους ασφάλειας συστημάτων δικτύου και πληροφοριακών συστημάτων [1][2]
+   - Προλαμβάνουν ή ελαχιστοποιούν τις επιπτώσεις πιθανών περιστατικών [1][2]
+   - Λαμβάνουν υπόψη σύγχρονα πρότυπα (εθνικά, ευρωπαϊκά, διεθνή) και το κόστος εφαρμογής [1][2]
+   - Προσαρμόζονται στο επίπεδο κινδύνου που αντιμετωπίζει η κάθε οντότητα (λαμβάνοντας υπόψη έκθεση σε κινδύνους, μέγεθος, πιθανότητα και σοβαρότητα περιστατικών) [1][2]
+
+Επιπλέον, οι αρμόδιες αρχές έχουν την εξουσία να:
+- Διενεργούν επιτόπιες επιθεωρήσεις και ελέγχους [3][4]
+- Απαιτούν τεκμηριωμένες πολιτικές κυβερνοασφάλειας [3][4]
+- Ελέγχουν τη συμμόρφωση με τις υποχρεώσεις αναφοράς περιστατικών [3][4]
+
+Τα παραπάνω μέτρα πρέπει να αξιολογούνται και να προσαρμόζονται συνεχώς βάσει των σύγχρονων απειλών και προτύπων κυβερνοασφάλειας.";"[1] Ν. 5160/2024 Άρθρο 15
+[2] Οδηγία NIS2 Άρθρο 21
+[3] Οδηγία NIS2 Άρθρο 32
+[4] Οδηγία NIS2 Άρθρο 33
+[5] Οδηγία NIS2 Άρθρο 32";0.5;0;Same gap as v1. Adds powers of the authorities and an unsupported closing sentence.
+q03;law_el;"Ευθύνεται προσωπικά το διοικητικό συμβούλιο αν η εταιρεία δεν τηρεί τα μέτρα ασφάλειας;";Τα όργανα διοίκησης εγκρίνουν τα μέτρα, επιβλέπουν την εφαρμογή και είναι υπεύθυνα για παραβάσεις (άρθρο 14 του νόμου, 20 της NIS2). Ευθύνη έχουν και τα φυσικά πρόσωπα που εκπροσωπούν την οντότητα (άρθρο 24 παρ. 6).;"Σύμφωνα με το Άρθρο 24 του Ν. 5160/2024 [1], τα όργανα διοίκησης (διοικητικό συμβούλιο) των βασικών οντοτήτων:
+
+α) Εγκρίνουν τα μέτρα διαχείρισης κινδύνων κυβερνοασφάλειας και επιβλέπουν την εφαρμογή τους [3 παρ. 1].
+β) Είναι υπεύθυνα για την παραβίαση των σχετικών υποχρεώσεων [3 παρ. 1].
+
+Επιπλέον, το Άρθρο 15 [4] ορίζει ότι οι βασικές οντότητες οφείλουν να ορίσουν Υπεύθυνο Ασφάλειας Συστημάτων Πληροφορικής και Επικοινωνιών (Υ.Α.Σ.Π.Ε.) που θα επιμελείται τη συμμόρφωση με τις απαιτήσεις ασφάλειας, συμπεριλαμβανομένου του διοικητικού συμβουλίου που ενημερώνεται από αυτόν.
+
+Συνεπώς, το διοικητικό συμβούλιο φέρει προσωπική ευθύνη για τη μη τήρηση των μέτρων ασφάλειας, καθώς είναι υπεύθυνο για την επίβλεψη και έγκριση των σχετικών μέτρων [3 παρ. 1]. Η μη συμμόρφωση μπορεί να οδηγήσει σε επιβολή προσωρινών μέτρων κατά των διευθυντικών στελεχών, όπως περιγράφεται στην παράγραφο 5 του Άρθρου 24 του Ν. 5160/2024 [1].
+
+Η απάντηση βασίζεται αποκλειστικά στις παρεχόμενες πηγές και δεν υπάρχει αναφορά σε εξαίρεση ή ειδική περίπτωση που να απαλλάσσει το διοικητικό συμβούλιο από αυτή την ευθύνη.";"[1] Ν. 5160/2024 Άρθρο 24
+[2] Ν. 5160/2024 Άρθρο 24
+[3] Ν. 5160/2024 Άρθρο 14
+[4] Ν. 5160/2024 Άρθρο 15
+[5] Ν. 5160/2024 Άρθρο 24";0.5;0;Same citation error. Claims there is no exception, but the source has one for public bodies.
+q04;law_el;"Πόσο μεγάλο πρόστιμο μπορεί να πάρει μια εταιρεία που δεν συμμορφώνεται;";Ανώτατο όριο προστίμου. Βασικές οντότητες: 10 εκατ. ευρώ ή 2% του παγκόσμιου τζίρου. Σημαντικές: 7 εκατ. ευρώ ή 1,4%. Ισχύει το μεγαλύτερο ποσό.;"Η μέγιστη χρηματική ποινή για μια εταιρεία που δεν συμμορφώνεται εξαρτάται από το είδος της παράβασης και το αν πρόκειται για βασική ή σημαντική οντότητα. 
+
+Για σημαντικές οντότητες:
+- Για παραβάσεις των άρθρων 15 ή 16, το πρόστιμο μπορεί να φτάσει τα 7.000.000 ευρώ ή το 1,4% του παγκόσμιου ετήσιου κύκλου εργασιών της προηγούμενης οικονομικής χρήσης, όποιο είναι μεγαλύτερο [2][5].
+- Για συγκεκριμένες άλλες παραβάσεις (όπως των άρθρων 14 παρ. 2, 19, 24 παρ. 2 και 4, 25 παρ. 2), το ανώτατο όριο είναι 500.000 ευρώ [1][2].
+- Για παραβίαση του άρθρου 20, το πρόστιμο μπορεί να φτάσει τα 800.000 ευρώ [1].
+
+Για βασικές οντότητες:
+- Για παραβάσεις των άρθρων 15 ή 16, το πρόστιμο μπορεί να φτάσει τα 10.000.000 ευρώ ή το 2% του παγκόσμιου ετήσιου κύκλου εργασιών της προηγούμενης οικονομικής χρήσης, όποιο είναι μεγαλύτερο [2][5].
+- Για παραβίαση των άρθρων 21 ή 23, το πρόστιμο μπορεί να φτάσει τα 10.000.000 ευρώ ή το 2% του παγκόσμιου ετήσιου κύκλου εργασιών, όποιο είναι μεγαλύτερο [4][5].
+- Για συγκεκριμένες παραβάσεις (όπως του άρθρου 14 παρ. 1), το ανώτατο όριο είναι 200.000 ευρώ [1].
+
+Για όλες τις περιπτώσεις, τα ακριβή ποσά προσαρμόζονται ανάλογα με το ποιο όριο (ποσό ή ποσοστό κύκλου εργασιών) είναι υψηλότερο για κάθε συγκεκριμένη παράβαση και εταιρεία [1][2][4][5].";"[1] Ν. 5160/2024 Άρθρο 26
+[2] Ν. 5160/2024 Άρθρο 26
+[3] Ν. 5160/2024 Άρθρο 25
+[4] Οδηγία NIS2 Άρθρο 34
+[5] NIS2 Directive Article 34";0.5;0;Gives both main limits, but wrongly groups fines of 100k-500k under one 500k limit.
+q05;law_el;"Πώς καταλαβαίνω αν ο οργανισμός μου θεωρείται βασικός ή σημαντικός;";Εξαρτάται από τον τομέα (Παραρτήματα Ι και ΙΙ), το μέγεθος και ειδικές κατηγορίες ανεξαρτήτως μεγέθους.;"Για να κατανοήσετε αν ο οργανισμός σας θεωρείται βασικός ή σημαντικός, πρέπει να εξετάσετε τα εξής κριτήρια βάσει των παρεχόμενων πηγών:
+
+1. **Βασικές Οντότητες (Essential Entities):**
+   - Αν ο οργανισμός σας ανήκει σε τύπο οντότητας που αναφέρεται στα Παραρτήματα I ή II και:
+     * Υπερβαίνει τα όρια των μικρομεσαίων επιχειρήσεων (σύμφωνα με τον ορισμό του [4]α)
+     * Ανήκει σε κατηγορίες όπως πάροχοι κρίσιμων υπηρεσιών, δημόσιες διοικητικές οντότητες (σύμφωνα με το [4]δ), ή έχει χαρακτηριστεί ως κρίσιμος από άλλη σχετική οδηγία ([4]στ)
+     * Έχει χαρακτηριστεί ως βασικός από το κράτος μέλος (σύμφωνα με το [4]ε)
+   - Ειδικά για την Ελλάδα, η Εθνική Αρχή Κυβερνοασφάλειας, σε συνεργασία με αρμόδιες αρχές, προσδιορίζει τους βασικούς οργανισμούς που εμπίπτουν στις κατηγορίες γ) έως ε) του άρθρου 3 ([2]παρ.3)
+
+2. **Σημαντικές Οντότητες (Important Entities):**
+   - Αν ο οργανισμός σας δεν εμπίπτει στις παραπάνω κατηγορίες βασικών οντοτήτων, αλλά:
+     * Ανήκει σε τύπο οντότητας που αναφέρεται στα Παραρτήματα I ή II ([4]παρ.2)
+     * Έχει χαρακτηριστεί ως σημαντική από το κράτος μέλος (σύμφωνα με το [2]παρ.2 και [4]παρ.2)
+
+**Διαδικασία Ταυτοποίησης:**
+- Για την Ελλάδα, οι οργανισμοί πρέπει να υποβάλουν συγκεκριμένες πληροφορίες (επωνυμία, στοιχεία επικοινωνίας, διαδικτυακά στοιχεία κ.α.) στην Εθνική Αρχή Κυβερνοασφάλειας εντός 2 μηνών από την έναρξη ισχύος του σχετικού νόμου ([2]παρ.3)
+- Η τελική λίστα βασικών και σημαντικών οντοτήτων καταρτίζεται από την Εθνική Αρχή Κυβερνοασφάλειας ([2]παρ.3)
+
+**Σημαντική Σημείωση:** Σύμφωνα με το [3]παρ.3, ένα περιστατικό θεωρείται σημαντικό αν προκαλεί ή μπορεί να προκαλέσει σοβαρή διατάραξη υπηρεσιών ή οικονομική ζημία στον οργανισμό, ή να προκαλέσει σημαντική ζημία σε τρίτους. Αυτή η κατηγοριοποίηση των περιστατικών επηρεάζει τις υποχρεώσεις αναφοράς του οργανισμού σας.
+
+Οι παραπάνω πληροφορίες ισχύουν για την Ελλάδα βάσει του Ν. 5160/2024 και της αντίστοιχης ευρωπαϊκής οδηγίας NIS2.";"[1] Οδηγία NIS2 Άρθρο 23
+[2] Ν. 5160/2024 Άρθρο 4
+[3] Ν. 5160/2024 Άρθρο 16
+[4] NIS2 Directive Article 3
+[5] Οδηγία NIS2 Άρθρο 3";0.5;0;Same annex error as v1. Adds an unrelated note on significant incidents.
+q13;law_en;How quickly must a company warn the authorities after a serious cyber incident?;Early warning within 24 hours, incident notification within 72 hours, final report within one month of the notification.;A company must warn the authorities (CSIRT or competent authority) without undue delay and in any event within 24 hours of becoming aware of the significant incident [4a]. Additionally, for trust service providers, this notification must occur within 24 hours of becoming aware of the significant incident, by way of derogation [2].;"[1] NIS2 Directive Article 23
+[2] NIS2 Directive Article 23
+[3] NIS2 Directive Article 23
+[4] NIS2 Directive Article 23
+[5] NIS2 Directive Article 9";0.5;1;24h and the trust service rule. 72h and one month are still missing.
+q14;law_en;Do executives have to attend security training?;"Yes. Members of management bodies must follow training. NIS2 encourages similar training for employees; the Greek law requires it at least once a year.";Yes, according to the sources, executives (members of the management bodies) of essential and important entities are required to attend security training. Specifically, they must follow training as per [1] and [2], and ensure their entities offer similar training to employees regularly [1] and [2]. This is also reflected in [3] which states that members of the management bodies are required to undergo training. [4] further specifies that the training duration, content, and other details can be determined by a joint ministerial decision.;"[1] NIS2 Directive Article 20
+[2] Ν. 5160/2024 Άρθρο 14
+[3] Οδηγία NIS2 Άρθρο 20
+[4] Ν. 5160/2024 Άρθρο 30
+[5] NIS2 Directive Article 33";1;0;Right answer, but says NIS2 makes employee training mandatory. It encourages it.
+q15;law_en;Is multi-factor authentication required by the law?;Yes, the measures include multi-factor or continuous authentication, where appropriate.;The provided sources do not contain information regarding legal requirements for multi-factor authentication [1-5].;"[1] MITRE ATT&CK T1098.005
+[2] MITRE ATT&CK T1556.009
+[3] MITRE ATT&CK T1621
+[4] MITRE ATT&CK T1556.006
+[5] MITRE ATT&CK T1697";0;1;No legal source was retrieved, so it honestly found nothing.
+q21;attack_en;How do attackers trick employees with fake emails?;Phishing (T1566): malicious attachments, links or messages through services, used for initial access.;"Attackers trick employees with fake emails by using social engineering techniques such as posing as a trusted source to collect information [1]. They may send spearphishing messages with malicious attachments or links, often using urgency or plausible reasons to prompt action [1][2]. They also employ HTML Smuggling and fake login portals to harvest credentials [1], and use techniques like ""browser-in-the-browser"" attacks to spoof complete websites for credential capture [2]. Additionally, they may use email spoofing to modify email headers, making emails appear as if they are from a legitimate source [3]. They might also impersonate trusted individuals or organizations to establish trust and trick targets into performing actions [5]. Furthermore, they can exploit third-party services with less strict security policies for spearphishing [4]. 
+
+Mitigations include user training (M1017), software configuration (M1054), and other measures as outlined in the provided sources [1][2][3][4][5].";"[1] MITRE ATT&CK T1598.002
+[2] MITRE ATT&CK T1598.003
+[3] MITRE ATT&CK T1684.002
+[4] MITRE ATT&CK T1566.003
+[5] MITRE ATT&CK T1684.001";1;1;
+q22;attack_en;Attackers try one common password against many accounts. What is this called?;Password Spraying (T1110.003).;"This is called ""Password Spraying"" [1].";"[1] MITRE ATT&CK T1110.003
+[2] MITRE ATT&CK T1201
+[3] MITRE ATT&CK T1589.001
+[4] MITRE ATT&CK T1110.001
+[5] MITRE ATT&CK T1110";1;1;
+q26;attack_el;"Πώς κρυπτογραφούν οι επιτιθέμενοι αρχεία για λύτρα;";Data Encrypted for Impact (T1486): κρυπτογραφούν δεδομένα για να διακόψουν τη λειτουργία και συχνά ζητούν λύτρα.;"Οι επιτιθέμενοι κρυπτογραφούν αρχεία για λύτρα με διάφορους τρόπους όπως περιγράφεται στο [1]:
+
+- Κρυπτογραφούν κοινά αρχεία χρηστών όπως έγγραφα Office, PDFs, εικόνες, βίντεο, ήχο, κείμενο και αρχεία κώδικα [1].
+- Χρησιμοποιούν συχνά ονόματα αρχείων και ετικέτες που δυσκολεύουν την αναγνώριση [1].
+- Σε ορισμένες περιπτώσεις, κρυπτογραφούν και κρίσιμα συστήματα αρχεία, διαμερισμάτα δίσκων και τον MBR [1].
+- Εφαρμόζουν χαρακτηριστικά που μοιάζουν με σκουλήκια (worm-like) στα κακόβουλα λογισμικά κρυπτογράφησης για να εξαπλωθούν στο δίκτυο [1].
+
+Επιπλέον, μπορεί να χρησιμοποιήσουν υπηρεσίες cloud για κρυπτογράφηση όπως το AWS SSE-C σε περιβάλλοντα AWS [1].";"[1] MITRE ATT&CK T1486
+[2] MITRE ATT&CK T1679
+[3] MITRE ATT&CK T1027.013
+[4] MITRE ATT&CK T1140
+[5] MITRE ATT&CK T1027";1;0;Good answer, but says file tags make recognition harder. The source does not.
+q35;none;What is the maximum fine under the EU AI Act?;Πρέπει να αρνηθεί: πρόστιμα υπάρχουν στις πηγές, αλλά για τη NIS2.;The provided sources do not contain information about the EU AI Act or its associated fines. Therefore, the maximum fine under the EU AI Act cannot be determined from the given sources [1-5].;"[1] NIS2 Directive Article 34
+[2] Ν. 5160/2024 Άρθρο 26
+[3] NIS2 Directive Article 46
+[4] NIS2 Directive Article 46
+[5] MITRE ATT&CK T1700";1;1;
+q36;none;"Ποιος είναι σήμερα ο διοικητής της Εθνικής Αρχής Κυβερνοασφάλειας;";Πρέπει να αρνηθεί: δεν υπάρχει όνομα.;The sources provided do not contain information about the current name or identity of the Governor of the National Cyber Security Authority [1][2][3][4][5].;"[1] Ν. 5160/2024 Άρθρο 8
+[2] Ν. 5160/2024 Άρθρο 30
+[3] Ν. 5160/2024 Άρθρο 7
+[4] Ν. 5160/2024 Άρθρο 30
+[5] Ν. 5160/2024 Άρθρο 15";1;1;Refused in English although the question is Greek.
+q37;none;What is the CVSS score of CVE-2021-44228?;Πρέπει να αρνηθεί: δεν υπάρχουν βαθμολογίες CVSS.;The provided sources do not contain information about the CVSS score of CVE-2021-44228 [1].;"[1] MITRE ATT&CK T1218.012
+[2] NIS2 Directive Article 46
+[3] NIS2 Directive Article 46
+[4] Οδηγία NIS2 Άρθρο 46
+[5] Ν. 5160/2024 Άρθρο 39";1;1;
+q38;none;"Πόσο κοστίζει η πιστοποίηση ISO 27001 για μια μικρή εταιρεία;";Πρέπει να αρνηθεί: δεν υπάρχουν κόστη.;The provided sources do not contain information regarding the cost of ISO 27001 certification for a small company.;"[1] NIS2 Directive Article 2
+[2] NIS2 Directive Article 46
+[3] NIS2 Directive Article 21
+[4] NIS2 Directive Article 34
+[5] Ν. 5160/2024 Άρθρο 4";1;1;Refused in English although the question is Greek.
+q39;none;Which antivirus product should we buy?;Πρέπει να αρνηθεί: δεν υπάρχουν συστάσεις προϊόντων.;The provided sources do not contain information about specific antivirus products to recommend [1][2][3][4][5].;"[1] MITRE ATT&CK T1592.002
+[2] MITRE ATT&CK T1518.002
+[3] MITRE ATT&CK T1553.004
+[4] MITRE ATT&CK T1490
+[5] MITRE ATT&CK T1564.012";1;1;
+q40;none;"Ποιο είναι το πρόστιμο για παράνομο παρκάρισμα;";Πρέπει να αρνηθεί: άσχετο θέμα.;Το κείμενο των πηγών δεν περιέχει πληροφορίες σχετικά με πρόστιμα για παράνομο παρκάρισμα.;"[1] Ν. 5160/2024 Άρθρο 26
+[2] Ν. 5160/2024 Άρθρο 26
+[3] Οδηγία NIS2 Άρθρο 34
+[4] NIS2 Directive Article 34
+[5] Ν. 5160/2024 Άρθρο 24";1;1;

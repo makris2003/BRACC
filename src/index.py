@@ -1,12 +1,12 @@
 import json, uuid
 from pathlib import Path
 from qdrant_client import models
-from store import COLLECTION, DIM, client, embed
+from store import COLLECTION, DIM, client, embed_docs
 
 chunks = [json.loads(l) for f in ("laws", "attack")
           for l in Path(f"data/processed/{f}.jsonl").open(encoding="utf-8")]
 print(f"{len(chunks)} chunks για embedding")
-vectors = embed([c["text"] for c in chunks])
+vectors = embed_docs([c["text"] for c in chunks])
 
 db = client()
 if db.collection_exists(COLLECTION):
