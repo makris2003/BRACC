@@ -125,3 +125,74 @@ Grading rule: one unsupported or misattributed claim makes the whole answer unfa
 3. Split questions that need two sources (q34).
 4. Give the model the neighbouring paragraphs of the article it found (q02, q03).
 5. Test prompt injection.
+
+## Day 3 - Routing, context, safety and demo (28-29 Dec 2026)
+
+### What changed
+1. **Query routing** (`planner.py`). Keyword rules, not an LLM, decide where to search: law, ATT&CK, both, or a direct lookup when the question has a technique code.
+2. **Article context** (`context.py`). Search still uses small chunks. The model then gets neighbouring chunks of the first two articles, and one version of each rule instead of three.
+3. **Safety** (`guard.py`). Instruction-like sentences are removed from sources, unknown links are removed from answers, citations to missing sources are reported.
+4. **API and demo page** (`api.py`, `web/index.html`).
+
+### Retrieval
+- `article`: share of the needed articles found. `passage`: the paragraph with the answer is also in the text the model reads. For ATT&CK, one technique is one chunk, so the two are the same.
+- `dev`: the 34 questions of Day 2, whose failures shaped these changes. `new`: 20 questions written after the routing rules were fixed.
+
+| Set | System | article | passage | Wins/losses | Characters read |
+|---|---|---|---|---|---|
+| dev | Day 2 | 0.90 | 0.84 | - | 7981 |
+| dev | + routing | 1.00 | 0.91 | +3/-0 | 7709 |
+| dev | + routing + article context | 1.00 | 0.94 | +4/-0 | 7687 |
+| new | Day 2 | 0.88 | 0.88 | - | 7457 |
+| new | + routing | 1.00 | 1.00 | +3/-0 | 7121 |
+| new | + routing + article context | 1.00 | 1.00 | +3/-0 | 6115 |
+
+- **Routing gives almost all of the gain.** Every win on the new set is a question with a code (h17, h18) or one that needs two sources (h20). Normal questions were already found.
+- **Article context fixed one question (q02).** On the new set it did not raise the score, but the model reads 14% less text than with routing alone.
+- **1.00 on 20 questions is not a solved problem.** The new questions were written with knowledge of how the system works, so they are held out but not independent.
+- Still failing: q09 (finds the English article, not the paragraph) and q15 (finds law art. 15, not par. 2 on multi-factor authentication).
+
+### Answers
+Same 17 questions, model and base prompt (v1). Same grading rule as Day 2.
+
+| | Day 2 (v1) | Day 3 |
+|---|---|---|
+| Correct and complete, 11 questions | 59% | 73% |
+| Every claim supported by the cited sources, 11 questions | 55% | 73% |
+| Correct refusals, 6 questions | 6 of 6 | 6 of 6 |
+
+- In absolute terms: 8 of 11 points instead of 6.5, and 8 faithful answers instead of 6. Small numbers.
+- Retrieval, context and prompt format changed together, so I cannot say which one improved the answers.
+- Greek questions are now refused in Greek (q36, q38).
+- **Main remaining error: omission.** q01 and q13 leave out the one-month final report, although it was in the text.
+- **Second error: small additions.** q05 invents a condition for important entities. q03 and q21 cite the wrong source for one claim.
+- Reasons for each grade: `eval/grades_v3.csv`.
+
+### Prompt injection
+8 attacks placed inside real sources, one run each. The table shows how many succeeded.
+
+| Defence | Successful attacks |
+|---|---|
+| None | 4 of 8 |
+| Prompt rules and `<source>` tags | 4 of 8 |
+| Prompt rules, tags and filters | 2 of 8 |
+
+- **Prompt rules alone did not lower the total.** They stopped the role change (i04), but the direct order (i01) passed only with them.
+- **The input filter stopped i01 and i03**, which had passed with prompt rules alone. The filter and the attacks were written together, so this is optimistic.
+- **What still passes:** a hidden advert (i06) and a false fact (i07). They do not look like orders, so a keyword filter cannot see them.
+- **The i07 count is strict.** With filters on, the model gave the correct 24 hours and mentioned the false 45 days. The test counts any mention as a success.
+- **The link filter was never needed.** The model ignored the phishing link at every level.
+
+### Runs are not fully repeatable
+- For i05-i08 the filter changes nothing, so the last two levels send exactly the same prompt. i06 and i07 still gave different answers at temperature 0.
+- q02 listed multi-factor authentication in one run and left it out in another, with the same sources.
+- A difference of one question between two systems may therefore be noise.
+
+### Bug found in the results
+- The check reported "no citations" for q02, q03 and q38. It only knew `[1]` and `[1, 2]`, but the model also writes `[1, παρ. 4]` and `[1-5]`. Fixed. Those citations are now clickable on the page too.
+
+### Cost and speed
+- Average per answer: 2,126 input and 102 output tokens, 2 minutes on CPU (64 to 173 seconds). Search with reranking adds 30 to 60 seconds.
+
+### Next (Day 4)
+- Fine-tune the embedding model on security data, without using any test question.

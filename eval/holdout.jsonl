@@ -1,0 +1,20 @@
+{"id": "h01", "type": "law_el", "q": "Ποιος είναι ο αρμόδιος φορέας στην Ελλάδα για την κυβερνοασφάλεια;", "gold": ["law:8|law:23"]}
+{"id": "h02", "type": "law_el", "q": "Ποια καθήκοντα έχει ο Υπεύθυνος Ασφάλειας Συστημάτων που πρέπει να ορίσει κάθε οντότητα;", "gold": ["law:15"]}
+{"id": "h03", "type": "law_el", "q": "Κάθε πότε πρέπει να εκπαιδεύονται οι υπάλληλοι στην κυβερνοασφάλεια;", "gold": ["nis2:20"]}
+{"id": "h04", "type": "law_el", "q": "Πότε αρχίζει να ισχύει ο νόμος για τους δήμους;", "gold": ["law:45"]}
+{"id": "h05", "type": "law_el", "q": "Τι πρέπει να κάνουν οι τηλεπικοινωνιακοί πάροχοι μετά από σοβαρό συμβάν;", "gold": ["law:29"]}
+{"id": "h06", "type": "law_el", "q": "Τι περιλαμβάνει το σχέδιο της χώρας για μεγάλες κυβερνοκρίσεις;", "gold": ["nis2:9"]}
+{"id": "h07", "type": "law_en", "q": "By when did member states have to turn the directive into national law?", "gold": ["nis2:41"]}
+{"id": "h08", "type": "law_en", "q": "Who keeps the EU-wide registry of cloud and DNS providers?", "gold": ["nis2:27"]}
+{"id": "h09", "type": "law_en", "q": "Is joining a peer review compulsory for a country?", "gold": ["nis2:19"]}
+{"id": "h10", "type": "law_en", "q": "How often does ENISA publish a report on cybersecurity in the Union?", "gold": ["nis2:18"]}
+{"id": "h11", "type": "attack_en", "q": "How do attackers steal passwords saved in the browser?", "gold": ["attack:T1555.003"]}
+{"id": "h12", "type": "attack_en", "q": "Someone leaves infected USB sticks so that they spread inside the company. Which technique is this?", "gold": ["attack:T1091"]}
+{"id": "h13", "type": "attack_en", "q": "How do criminals use hacked servers to mine cryptocurrency?", "gold": ["attack:T1496*"]}
+{"id": "h14", "type": "attack_el", "q": "Πώς υποκλέπτουν οι επιτιθέμενοι την κίνηση του δικτύου;", "gold": ["attack:T1040|attack:T1557*"]}
+{"id": "h15", "type": "attack_el", "q": "Πώς παίρνουν κρυφά εικόνα από την οθόνη του θύματος;", "gold": ["attack:T1113"]}
+{"id": "h16", "type": "attack_el", "q": "Πώς μολύνεται κάποιος απλώς επισκεπτόμενος μια ιστοσελίδα;", "gold": ["attack:T1189"]}
+{"id": "h17", "type": "code", "q": "What does T1505.003 describe?", "gold": ["attack:T1505.003"]}
+{"id": "h18", "type": "code", "q": "Πες μου για την τεχνική Τ1078", "gold": ["attack:T1078"]}
+{"id": "h19", "type": "multi", "q": "Πόσο πρόστιμο κινδυνεύει να πάρει μια βασική οντότητα και πώς κλέβουν κωδικούς με phishing;", "gold": ["nis2:34", "attack:T1566*|attack:T1598*"]}
+{"id": "h20", "type": "multi", "q": "What does the law say about backups, and how do attackers destroy them?", "gold": ["nis2:21", "attack:T1490|attack:T1485|attack:T1486"]}

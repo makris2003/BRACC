@@ -8,3 +8,5 @@ python-dotenv
 numpy
 rank-bm25==0.2.2
 snowballstemmer==3.2.1
+fastapi==0.169.1
+uvicorn==0.58.0

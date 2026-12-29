@@ -28,6 +28,8 @@ def matches(need, chunk, law_map):
         return any(matches(n, chunk, law_map) for n in need.split("|"))
     kind, code = need.split(":")
     refs = chunk.get("refs") or [chunk["ref"]]
+    if kind == "law":                        # 'law:45' = μόνο ο ελληνικός νόμος, όταν η NIS2 δεν αρκεί
+        return chunk["source"] == "Ν. 5160/2024" and f"Άρθρο {code}" in refs
     if kind == "attack":
         return any(r == code.rstrip("*") or (code.endswith("*") and r.startswith(code[:-1] + "."))
                    for r in refs)

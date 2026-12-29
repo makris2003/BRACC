@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>BRACC</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f7f5;--panel:#fff;--ink:#17211d;--soft:#5b6863;--line:#d5dbd7;--accent:#0b6b53;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#111715;--panel:#19211e;--ink:#e7eeea;--soft:#9aa8a2;--line:#2f3a36;--accent:#5cc9a7;--on:#0c1512}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:40px 20px 64px}
+h1{font-size:28px;line-height:1.2;margin:0}
+header p{color:var(--soft);margin:6px 0 28px;max-width:62ch}
+form{display:flex;gap:10px;align-items:stretch}
+textarea{flex:1;min-width:0;height:76px;resize:vertical;padding:12px 14px;font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+button{font:inherit;cursor:pointer}
+#go{padding:0 24px;border:0;border-radius:6px;background:var(--accent);color:var(--on);font-weight:600}
+#go:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#examples{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 0}
+#examples button{background:none;border:0;padding:4px 0;color:var(--accent);text-align:left;text-decoration:underline;text-underline-offset:3px}
+#status{min-height:26px;margin:24px 0 10px;color:var(--soft)}
+#result{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px}
+#result[hidden]{display:none}
+h2{font-size:16px;margin:0 0 10px}
+#answer{white-space:pre-wrap;overflow-wrap:anywhere}
+.cite{border:0;background:none;padding:0 1px;color:var(--accent);font-weight:600}
+#warnings{margin:16px 0 0;color:var(--soft);font-size:14px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:6px;margin-bottom:8px}
+summary{padding:10px 14px;cursor:pointer;overflow-wrap:anywhere}
+summary span{display:block;color:var(--soft);font-size:14px}
+details div{max-height:300px;overflow:auto;padding:0 14px 12px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+details a{display:inline-block;margin:0 14px 12px;font-size:14px;color:var(--accent)}
+footer{margin-top:40px;color:var(--soft);font-size:14px}
+@media (max-width:760px){#result{grid-template-columns:minmax(0,1fr)}form{flex-direction:column}#go{min-height:46px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>BRACC</h1><p>Ask in Greek or English about the NIS2 Directive, Greek Law 5160/2024 and MITRE ATT&amp;CK. Every answer cites its sources.</p></header>
+<form id="form"><textarea id="q" maxlength="500" required aria-label="Your question" placeholder="Type a question"></textarea><button id="go">Ask</button></form>
+<div id="examples"></div>
+<p id="status" role="status"></p>
+<section id="result" hidden><div><h2>Answer</h2><div id="answer"></div><p id="warnings"></p></div><div><h2>Sources</h2><div id="sources"></div></div></section>
+<footer>Research demo, not legal advice. Law 5160/2024 is the text published in November 2024.</footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const EXAMPLES = ["Πόσο μεγάλο πρόστιμο μπορεί να πάρει μια εταιρεία που δεν συμμορφώνεται;", "Do executives have to attend security training?", "Ποια αντίμετρα έχει η T1190;"];
+for (const text of EXAMPLES) {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = text;
+  b.onclick = () => { $("q").value = text; $("q").focus(); };
+  $("examples").append(b);
+}
+let timer;
+function status(text) {                       // shows the seconds, because a CPU answer takes minutes
+  clearInterval(timer);
+  const t0 = Date.now(), show = () => $("status").textContent = `${text} (${Math.round((Date.now() - t0) / 1000)} s)`;
+  show(); timer = setInterval(show, 1000);
+}
+function stop(text) { clearInterval(timer); $("status").textContent = text; }
+
+// Source text is untrusted: always textContent, never innerHTML
+function showSources(list) {
+  $("sources").replaceChildren(...list.map((s, i) => {
+    const d = document.createElement("details"), sum = document.createElement("summary");
+    const small = document.createElement("span"), body = document.createElement("div");
+    d.id = "source-" + (i + 1);
+    small.textContent = s.title + (s.page ? `, PDF page ${s.page}` : "");
+    sum.append(`[${i + 1}] ${s.source}, ${s.ref}`, small);
+    body.textContent = s.text;
+    d.append(sum, body);
+    if (/^https:\/\//.test(s.url)) {
+      const a = document.createElement("a");
+      a.href = s.url; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = "Open original";
+      d.append(a);
+    }
+    return d;
+  }));
+}
+function showAnswer(text) {                   // turns [1] or [1, par. 4] into buttons that open the source
+  $("answer").replaceChildren(...text.split(/(\[\d{1,2}(?!\d)[^\[\]]{0,120}\])/).map(part => {
+    const n = /^\[(\d+)/.exec(part), target = n && $("source-" + n[1]);
+    if (!target) return document.createTextNode(part);
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "cite"; b.textContent = part;
+    b.onclick = () => { target.open = true; target.scrollIntoView({behavior: "smooth", block: "center"}); };
+    return b;
+  }));
+}
+$("q").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("form").requestSubmit(); } };
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  if ($("go").disabled) return;
+  $("go").disabled = true; $("result").hidden = true; $("warnings").textContent = "";
+  $("answer").replaceChildren(); $("sources").replaceChildren();
+  status("Searching the documents");
+  let text = "", finished = false;
+  const handle = m => {
+    if (m.type === "sources") { showSources(m.sources); $("result").hidden = false; status("Writing the answer"); }
+    if (m.type === "token") { text += m.text; $("answer").textContent = text; }
+    if (m.type === "done") { finished = true; showAnswer(m.answer); stop(`Done in ${m.seconds} s`); $("warnings").textContent = m.warnings.length ? "Check: " + m.warnings.join("; ") : ""; }
+    if (m.type === "error") { finished = true; stop(m.text); }
+  };
+  try {
+    const r = await fetch("/ask", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({question: $("q").value.trim()})});
+    if (!r.ok) { const d = (await r.json()).detail; throw new Error(typeof d === "string" ? d : "Write a question of 3 to 500 characters."); }
+    const reader = r.body.pipeThrough(new TextDecoderStream()).getReader();
+    for (let buffer = "";;) {
+      const {value, done} = await reader.read();
+      if (done) break;
+      const lines = (buffer + value).split("\n");
+      buffer = lines.pop();
+      lines.filter(Boolean).forEach(l => handle(JSON.parse(l)));
+    }
+    if (!finished) stop("The connection closed early. Ask again.");
+  } catch (err) { stop(err.message || "The server did not answer."); }
+  $("go").disabled = false;
+};
+</script>
+</body>
+</html>
