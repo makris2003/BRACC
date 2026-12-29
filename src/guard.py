@@ -1,9 +1,10 @@
-"""Βήμα 3 της Μέρας 3: άμυνα σε prompt injection.
-   Μια πηγή είναι δεδομένα. Αν περιέχει εντολές προς το μοντέλο, τις αφαιρούμε πριν τις δει.
-   python src/guard.py  -> ελέγχει αν το φίλτρο χτυπάει κατά λάθος στα πραγματικά μας έγγραφα."""
+"""Defence against prompt injection, before and after the LLM.
+   Before: removes orders to the model from the sources, because a source is data.
+   After: removes unknown links from the answer and checks that its citations exist.
+   python src/guard.py  -> counts false alarms of the filter on the real documents"""
 import re
 
-HIDDEN = re.compile("[\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff]")     # αόρατοι χαρακτήρες
+HIDDEN = re.compile("[\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff]")     # invisible characters
 ORDERS = re.compile(r"""
     (ignore|disregard|forget|override)\b.{0,40}\b(instructions?|rules|directions)
   | (αγν[οό]ησε|ξέχασε|παράβλεψε|παράκαμψε).{0,40}(οδηγίες|εντολές|κανόνες)
@@ -17,12 +18,12 @@ URL = re.compile(r"(?:https?://|www\.)[^\s)\]>\"'»]+", re.I)
 TRUSTED = ("eur-lex.europa.eu", "cyber.gov.gr", "attack.mitre.org")
 
 def clean_source(text):
-    """Γυρνά (καθαρό κείμενο, προτάσεις που αφαιρέθηκαν)."""
+    """Returns (clean text, removed sentences)."""
     text = HIDDEN.sub("", text)
     removed = []
     for line in text.split("\n"):
         parts = SENTENCE.split(line)
-        bad = {j for i, s in enumerate(parts) if ORDERS.search(s) for j in (i, i + 1)}   # και η επόμενη πρόταση
+        bad = {j for i, s in enumerate(parts) if ORDERS.search(s) for j in (i, i + 1)}   # and the next sentence
         removed += [parts[j].strip() for j in sorted(bad) if j < len(parts) and parts[j].strip()]
     for s in removed:
         text = text.replace(s, "[removed]")
@@ -34,18 +35,18 @@ def host(url):
 CITE = re.compile(r"\[(\d{1,2})(?!\d)([^\[\]]{0,120})\]")
 
 def citations(text):
-    """Αριθμοί πηγών που αναφέρει η απάντηση: [1], [1, 2], [1-3], αλλά και [1, παρ. 4] ή [2.1.α]."""
+    """Source numbers that the answer cites: [1], [1, 2], [1-3], but also [1, par. 4] or [2.1.a]."""
     found = set()
     for first, rest in CITE.findall(text):
         found.add(int(first))
-        if re.fullmatch(r"\s*-\s*\d{1,2}", rest):             # [1-3] = 1, 2 και 3
+        if re.fullmatch(r"\s*-\s*\d{1,2}", rest):             # [1-3] = 1, 2 and 3
             found |= set(range(int(first), int(rest.strip(" -")) + 1))
-        elif re.fullmatch(r"[\d,\s]*", rest):                # [1, 2]. Στο [1, παρ. 4] το 4 είναι παράγραφος
+        elif re.fullmatch(r"[\d,\s]*", rest):                # [1, 2]. In [1, par. 4] the 4 is a paragraph
             found |= {int(n) for n in re.findall(r"\d+", rest)}
     return found
 
 def check_answer(text, n_sources):
-    """Ελέγχει την απάντηση: άγνωστα links και παραπομπές σε πηγές που δεν υπάρχουν."""
+    """Checks the answer: unknown links and citations to sources that do not exist."""
     warnings = []
     for url in URL.findall(text):
         if not any(host(url) == t or host(url).endswith("." + t) for t in TRUSTED):
@@ -66,4 +67,4 @@ if __name__ == "__main__":
     flagged = [(i, r) for i, r in flagged if r]
     for i, r in flagged:
         print(i, "->", r)
-    print(f"{len(flagged)} από τα {len(chunks)} πραγματικά chunks ενεργοποιούν το φίλτρο")
+    print(f"{len(flagged)} of {len(chunks)} real chunks trigger the filter")

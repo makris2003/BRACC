@@ -3,7 +3,7 @@
 Bilingual RAG Assistant for Cybersecurity Compliance.
 Working log of what broke, what changed and what is still open.
 
-## Day 1 - Ingestion and baseline (27 Dec 2026)
+## 1. Ingestion and baseline
 
 ### Setup
 - Embeddings: BGE-M3 (1024 dims). Vector DB: Qdrant in Docker. LLM: Llama-Krikri-8B through Ollama, 8k context, CPU only.
@@ -15,7 +15,7 @@ Working log of what broke, what changed and what is still open.
 |---|---|---|
 | NIS2 Directive (EN) | 46 articles | 107 |
 | NIS2 Directive (EL) | 46 articles | 114 |
-| Greek Law 5160/2024 | 45 articles | 118 (129 before the Day 2 fix) |
+| Greek Law 5160/2024 | 45 articles | 118 (129 before the fix in section 2) |
 | MITRE ATT&CK Enterprise | 706 techniques | 706 |
 | **Total** | | **1045** (1056 before the fix) |
 
@@ -37,13 +37,13 @@ Indexing took about 28 minutes on CPU.
 4. **Incomplete answer.** For incident reporting the model gave only the 24-hour early warning. It left out the 72-hour notification and the one-month final report, although the right articles were retrieved. This points to the LLM, not to retrieval.
 
 ### Surprise
-- I expected embeddings to struggle with codes, but `T1059` came first. Day 2 showed this was luck: `T1059.001` and `T1190` both failed.
+- I expected embeddings to struggle with codes, but `T1059` came first. The evaluation showed this was luck: `T1059.001` and `T1190` both failed.
 
 ### Limits
 - Law 5160/2024 is the text published in November 2024. Later amendments are not included.
 - The article parser only works for this document layout.
 
-## Day 2 - Evaluation (28 Dec 2026)
+## 2. Evaluation
 
 ### Setup
 - 40 questions: 34 with an answer in the corpus, 6 without one (the system must refuse).
@@ -53,10 +53,10 @@ Indexing took about 28 minutes on CPU.
 
 ### First run (before the fixes below)
 
-| Method | recall@5 | MRR@10 | Wins/losses vs Day 1 |
+| Method | recall@5 | MRR@10 | Wins/losses vs baseline |
 |---|---|---|---|
 | Fixed-size chunks, dense | 0.74 | 0.64 | +0/-1 |
-| Article chunks, dense (Day 1) | 0.75 | 0.65 | - |
+| Article chunks, dense (baseline) | 0.75 | 0.65 | - |
 | Article chunks, BM25 | 0.57 | 0.43 | +2/-8 |
 | Article chunks, hybrid (RRF) | 0.74 | 0.63 | +2/-3 |
 | **Article chunks, dense + reranker** | **0.90** | **0.71** | **+5/-0** |
@@ -65,7 +65,7 @@ Indexing took about 28 minutes on CPU.
 ### Fixes after the first run
 1. **Corrupted annexes.** Pages 35-48 of the law PDF use a font that cannot be mapped to text. They produced chunks of control characters that sometimes ranked high. The parser now skips such pages and reports them. The annexes are still covered by the NIS2 text.
 2. **Page numbers inside sentences.** Gazette page numbers split words across pages. Removed.
-3. **Question set too narrow.** q03, q21, q23 and q24 accepted only one source although others also answer them. Widened after reading the texts, for all methods alike. On the first-run results this raises the Day 1 baseline from 0.75 to 0.78 and leaves dense + reranker at 0.90, so the gain becomes smaller (+4/-0).
+3. **Question set too narrow.** q03, q21, q23 and q24 accepted only one source although others also answer them. Widened after reading the texts, for all methods alike. On the first-run results this raises the baseline from 0.75 to 0.78 and leaves dense + reranker at 0.90, so the gain becomes smaller (+4/-0).
 
 ### Findings
 - **The reranker helps most.** With 34 questions this is a good sign, not proof.
@@ -74,7 +74,7 @@ Indexing took about 28 minutes on CPU.
 
 ### What dense + reranker still gets wrong
 
-| Question | Cause | Plan (Day 3) |
+| Question | Cause | Plan |
 |---|---|---|
 | q31, q32: technique codes | Embeddings do not separate T1190 from T1090 | Direct lookup by code |
 | q15: is MFA required by the law? | Returns only ATT&CK | Route the question to the legal sources |
@@ -84,16 +84,16 @@ Indexing took about 28 minutes on CPU.
 - Use dense + reranker (`RETRIEVAL_MODE=dense+rerank`).
 
 ### Checked
-- [x] Law 5160/2024, art. 16 par. 4: the 24 hours for trust service providers is a separate rule. It replaces their 72-hour deadline. The Day 1 answer wrongly merged it with the early warning.
+- [x] Law 5160/2024, art. 16 par. 4: the 24 hours for trust service providers is a separate rule. It replaces their 72-hour deadline. The baseline answer wrongly merged it with the early warning.
 
 ### Final results (after the fixes)
 
 **Retrieval**, 34 questions:
 
-| Method | recall@5 | MRR@10 | Wins/losses vs Day 1 |
+| Method | recall@5 | MRR@10 | Wins/losses vs baseline |
 |---|---|---|---|
 | Fixed-size chunks, dense | 0.76 | 0.71 | +0/-1 |
-| Article chunks, dense (Day 1) | 0.78 | 0.68 | - |
+| Article chunks, dense (baseline) | 0.78 | 0.68 | - |
 | Article chunks, BM25 | 0.57 | 0.45 | +1/-8 |
 | Article chunks, hybrid (RRF) | 0.74 | 0.65 | +1/-3 |
 | **Article chunks, dense + reranker** | **0.90** | **0.75** | **+4/-0** |
@@ -119,14 +119,14 @@ Grading rule: one unsupported or misattributed claim makes the whole answer unfa
 - Retrieval with reranking: about 40 seconds per question.
 - Answer: about 2 to 3 minutes per question.
 
-### Next (Day 3)
+### Next steps
 1. Look up technique codes directly (q31, q32).
 2. Send legal questions to the legal sources (q15).
 3. Split questions that need two sources (q34).
 4. Give the model the neighbouring paragraphs of the article it found (q02, q03).
 5. Test prompt injection.
 
-## Day 3 - Routing, context, safety and demo (28-29 Dec 2026)
+## 3. Routing, context, safety and demo
 
 ### What changed
 1. **Query routing** (`planner.py`). Keyword rules, not an LLM, decide where to search: law, ATT&CK, both, or a direct lookup when the question has a technique code.
@@ -136,14 +136,14 @@ Grading rule: one unsupported or misattributed claim makes the whole answer unfa
 
 ### Retrieval
 - `article`: share of the needed articles found. `passage`: the paragraph with the answer is also in the text the model reads. For ATT&CK, one technique is one chunk, so the two are the same.
-- `dev`: the 34 questions of Day 2, whose failures shaped these changes. `new`: 20 questions written after the routing rules were fixed.
+- `dev`: the 34 questions of section 2, whose failures shaped these changes. `new`: 20 questions written after the routing rules were fixed.
 
 | Set | System | article | passage | Wins/losses | Characters read |
 |---|---|---|---|---|---|
-| dev | Day 2 | 0.90 | 0.84 | - | 7981 |
+| dev | Dense + reranker | 0.90 | 0.84 | - | 7981 |
 | dev | + routing | 1.00 | 0.91 | +3/-0 | 7709 |
 | dev | + routing + article context | 1.00 | 0.94 | +4/-0 | 7687 |
-| new | Day 2 | 0.88 | 0.88 | - | 7457 |
+| new | Dense + reranker | 0.88 | 0.88 | - | 7457 |
 | new | + routing | 1.00 | 1.00 | +3/-0 | 7121 |
 | new | + routing + article context | 1.00 | 1.00 | +3/-0 | 6115 |
 
@@ -153,9 +153,9 @@ Grading rule: one unsupported or misattributed claim makes the whole answer unfa
 - Still failing: q09 (finds the English article, not the paragraph) and q15 (finds law art. 15, not par. 2 on multi-factor authentication).
 
 ### Answers
-Same 17 questions, model and base prompt (v1). Same grading rule as Day 2.
+Same 17 questions, model and base prompt (v1). Same grading rule as in section 2.
 
-| | Day 2 (v1) | Day 3 |
+| | Dense + reranker (v1) | Final system (v3) |
 |---|---|---|
 | Correct and complete, 11 questions | 59% | 73% |
 | Every claim supported by the cited sources, 11 questions | 55% | 73% |
@@ -194,5 +194,5 @@ Same 17 questions, model and base prompt (v1). Same grading rule as Day 2.
 ### Cost and speed
 - Average per answer: 2,126 input and 102 output tokens, 2 minutes on CPU (64 to 173 seconds). Search with reranking adds 30 to 60 seconds.
 
-### Next (Day 4)
-- Fine-tune the embedding model on security data, without using any test question.
+### Possible next step
+- Fine-tune the embedding model on the ATT&CK procedure examples, without using any test question.

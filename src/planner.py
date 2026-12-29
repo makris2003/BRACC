@@ -1,14 +1,14 @@
-"""Βήμα 1 της Μέρας 3: αποφασίζει ΠΟΥ θα ψάξουμε, πριν ψάξουμε.
-   Είναι απλοί κανόνες, όχι LLM: τρέχουν αμέσως και βλέπεις γιατί πήραν κάθε απόφαση.
-   python src/planner.py "Ποια αντίμετρα έχει η T1190;" """
+"""Query routing: decides WHERE to search before searching (laws, ATT&CK, both, or lookup by code).
+   Simple keyword rules, not an LLM: they are instant and show the reason for each decision.
+   python src/planner.py "What are the mitigations for T1190?" """
 import re, sys
 from rank import tokenize
 
-# Το Τ μπορεί να είναι λατινικό ή ελληνικό: στην οθόνη είναι ίδια, για τον υπολογιστή όχι
+# The T can be Latin or Greek: they look the same on screen, but are different characters
 CODE = re.compile(r"(?<!\w)[TtΤτ](\d{4})(?:\.(\d{3}))?(?!\d)")
 
 def stems(words):
-    return set(tokenize(words))          # ίδιος stemmer με το BM25: "πρόστιμα" και "πρόστιμο" ταιριάζουν
+    return set(tokenize(words))          # same stemmer as BM25: "fine" and "fines" match
 
 LAW = stems("""νόμος νόμου νομοθεσία οδηγία άρθρο πρόστιμο πρόστιμα κύρωση κυρώσεις υποχρέωση υποχρεώσεις
     υποχρεωμένος υποχρεωτικό υποχρεωτικά υποχρεούται οντότητα συμμόρφωση συμμορφώνεται παράβαση αναφέρω

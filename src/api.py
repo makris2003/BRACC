@@ -1,5 +1,5 @@
-"""FastAPI. Ξεκίνα το από τον φάκελο BRACC:
-   python src/api.py   -> μετά άνοιξε http://localhost:8000  (τεκμηρίωση: http://localhost:8000/docs)"""
+"""Web service (FastAPI): serves the demo page and streams answers with their sources.
+   python src/api.py   -> then open http://localhost:8000  (API documentation: http://localhost:8000/docs)"""
 import json, threading, time
 from pathlib import Path
 import uvicorn
@@ -12,13 +12,13 @@ from pipeline import free_models, messages, prepare, stream
 
 app = FastAPI(title="BRACC", description="Bilingual RAG Assistant for Cybersecurity Compliance")
 PAGE = Path(__file__).resolve().parent.parent / "web" / "index.html"
-busy = threading.Lock()                      # μία ερώτηση τη φορά: ο υπολογιστής δεν αντέχει δύο LLM
+busy = threading.Lock()                      # one question at a time: the computer cannot run two LLM answers
 
 class Question(BaseModel):
     question: str = Field(min_length=3, max_length=500)
 
 def run(question):
-    """Στέλνει ένα JSON ανά γραμμή, μόλις είναι έτοιμο: πηγές, κομμάτια απάντησης, τέλος."""
+    """Sends one JSON object per line as soon as it is ready: sources, pieces of the answer, end."""
     line = lambda **data: json.dumps(data, ensure_ascii=False) + "\n"
     start = time.time()
     try:
@@ -33,8 +33,8 @@ def run(question):
             yield line(type="token", text=piece)
         text, warnings = check_answer(text, len(sources))
         yield line(type="done", answer=text, warnings=warnings, seconds=round(time.time() - start))
-    except Exception as e:                   # η λεπτομέρεια στο τερματικό, όχι στον χρήστη
-        print("ΣΦΑΛΜΑ:", repr(e))
+    except Exception as e:                   # details go to the terminal, not to the user
+        print("ERROR:", repr(e))
         yield line(type="error", text="Something failed. Check that Docker and Ollama are running.")
     finally:
         busy.release()

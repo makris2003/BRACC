@@ -1,0 +1,7 @@
+﻿set,config,article,passage,win/loss,chars
+dev,baseline,0.90,0.84,+0/-0,7981
+dev,+ routing,1.00,0.91,+3/-0,7709
+dev,+ routing + article context,1.00,0.94,+4/-0,7687
+new,baseline,0.88,0.88,+0/-0,7457
+new,+ routing,1.00,1.00,+3/-0,7121
+new,+ routing + article context,1.00,1.00,+3/-0,6115

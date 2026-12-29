@@ -122,7 +122,7 @@ Then open http://localhost:8000. The API documentation is at http://localhost:80
 ```
 python src/chunk_fixed.py       # fixed-size chunks, for comparison
 python src/evaluate.py --rerank # retrieval methods
-python src/evaluate_day3.py     # routing and context
+python src/evaluate_pipeline.py # routing and context
 python src/run_answers_v3.py    # the 17 answers
 python src/injection.py         # prompt injection
 ```

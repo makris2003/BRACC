@@ -1,26 +1,26 @@
-"""Βήμα 2 της Μέρας 3: τι ακριβώς θα διαβάσει το LLM.
-   Η αναζήτηση βρίσκει μικρά κομμάτια. Εδώ τα ενώνουμε ξανά σε άρθρα, χωρίς διπλά."""
+"""Decides exactly what the LLM will read.
+   Search finds small chunks. This file joins them back into articles and removes duplicates."""
 import re
 from functools import lru_cache
 from golden import build_law_map
 from search import corpus
 
-TOTAL = 11000          # χαρακτήρες συνολικά. Όσο μεγαλώνει, τόσο αργεί το LLM
-EXTRA = 2500           # πόσους προσθέτουμε από τα γειτονικά κομμάτια, για καθένα από τα δύο πρώτα άρθρα
+TOTAL = 11000          # characters in total. The larger it is, the slower the LLM
+EXTRA = 2500           # characters added from neighbouring chunks, for each of the first two articles
 PREFER = {"el": ["Ν. 5160/2024", "Οδηγία NIS2", "NIS2 Directive"],
           "en": ["NIS2 Directive", "Ν. 5160/2024", "Οδηγία NIS2"]}
 
 @lru_cache
 def tables():
     by_id = corpus()[0]
-    article = {}                                             # (πηγή, άρθρο) -> τα chunks του με τη σειρά
+    article = {}                                             # (source, article) -> its chunks in order
     for c in by_id.values():
         article.setdefault((c["source"], c["ref"]), []).append(c)
     to_nis2 = {ref: n for n, refs in build_law_map(by_id.values()).items() for ref in reversed(refs)}
     return article, to_nis2
 
 def topic(c):
-    """Ίδιο θέμα = ίδιο κλειδί: το άρθρο 16 του νόμου και το 23 της NIS2 λένε το ίδιο πράγμα."""
+    """Same topic = same key: article 16 of the law and article 23 of NIS2 say the same thing."""
     if c["source"] == "MITRE ATT&CK":
         return c["ref"]
     if c["source"] == "Ν. 5160/2024":
@@ -37,7 +37,7 @@ def build_context(question_lang, hits, total=TOTAL, extra=EXTRA):
     for h in hits:
         groups.setdefault(topic(h), []).append(h)
 
-    # 1. Από κάθε θέμα κρατάμε μία εκδοχή: αυτή που ταιριάζει στη γλώσσα της ερώτησης
+    # 1. Keep one version of each topic: the one that fits the language of the question
     chosen, used = [], 0
     for hs in groups.values():
         order = PREFER[question_lang]
@@ -45,14 +45,14 @@ def build_context(question_lang, hits, total=TOTAL, extra=EXTRA):
         keep = [h for h in hs if h["source"] == src]
         chunks = article[(src, keep[0]["ref"])]
         picked = set()
-        for h in keep:                                       # πρώτα ό,τι βρήκε η αναζήτηση
+        for h in keep:                                       # first, what the search found
             i = next(i for i, c in enumerate(chunks) if c["chunk_id"] == h["chunk_id"])
             if used + len(body(h)) <= total or not chosen and not picked:
                 picked.add(i); used += len(body(h))
         if picked:
             chosen.append((chunks, picked))
 
-    # 2. Στα δύο πρώτα άρθρα προσθέτουμε και τα γειτονικά κομμάτια, από το πιο κοντινό
+    # 2. Add the neighbouring chunks of the first two articles, nearest first
     for chunks, picked in chosen[:2]:
         left = extra
         for i in sorted(set(range(len(chunks))) - picked, key=lambda i: (min(abs(i - p) for p in picked), i)):

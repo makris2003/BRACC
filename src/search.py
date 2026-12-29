@@ -1,3 +1,6 @@
+"""Baseline search: dense or hybrid, with an optional reranker (RETRIEVAL_MODE in .env).
+   Also loads the corpus for the other files. The final system searches through pipeline.py.
+   python src/search.py "How do attackers use phishing?" """
 import os, sys
 from functools import lru_cache
 from pathlib import Path
@@ -25,7 +28,7 @@ def dense(question, n, lang=None, source=None):
     return [h.payload["chunk_id"] for h in hits]
 
 def search(question, k=5, lang=None, source=None, mode=None):
-    """mode: dense, hybrid, dense+rerank ή hybrid+rerank (προεπιλογή από το .env)."""
+    """mode: dense, hybrid, dense+rerank or hybrid+rerank (default from .env)."""
     mode = mode or os.getenv("RETRIEVAL_MODE", "dense")
     by_id, ids, bm = corpus()
     found = dense(question, POOL, lang, source)

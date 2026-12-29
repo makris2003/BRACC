@@ -1,3 +1,6 @@
+"""Baseline RAG: search, then answer with the LLM. Also holds the system prompts (V1, V2).
+   The final system is in pipeline.py and uses prompt V1 from here.
+   python src/ask.py "What is Password Spraying?" """
 import os, sys
 from dotenv import load_dotenv
 from openai import OpenAI
@@ -16,10 +19,10 @@ V2 = V1 + """
 PROMPTS = {"v1": V1, "v2": V2}
 
 def answer(question, hits, prompt=None):
-    """Μόνο το LLM: απαντά από πηγές που έχουν ήδη βρεθεί."""
+    """Only the LLM step: answers from sources that were already found."""
     sources = "\n\n".join(f"[{i}] {h['text']}" for i, h in enumerate(hits, 1))
     llm = OpenAI(base_url=os.environ["LLM_BASE_URL"], api_key=os.environ["LLM_API_KEY"],
-                 timeout=1800, max_retries=1)              # σε CPU μια απάντηση αργεί
+                 timeout=1800, max_retries=1)              # an answer takes minutes on CPU
     r = llm.chat.completions.create(model=os.environ["LLM_MODEL"], temperature=0, max_tokens=800, messages=[
         {"role": "system", "content": PROMPTS[prompt or os.getenv("PROMPT_VERSION", "v1")]},
         {"role": "user", "content": f"SOURCES:\n{sources}\n\nQUESTION: {question}"}])
@@ -31,7 +34,7 @@ def ask(question, k=5, prompt=None):
 
 if __name__ == "__main__":
     text, hits = ask(" ".join(sys.argv[1:]))
-    print(text, "\n\nΠηγές:")
+    print(text, "\n\nSources:")
     for i, h in enumerate(hits, 1):
-        page = f", σελ. PDF {h['page']}" if h.get("page") else ""
+        page = f", PDF page {h['page']}" if h.get("page") else ""
         print(f"[{i}] {h['source']}, {h['ref']}{page} - {h['url']}")

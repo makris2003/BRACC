@@ -1,5 +1,6 @@
-"""Οι ίδιες 17 ερωτήσεις της Μέρας 2, με το σύστημα της Μέρας 3.
-   python src/run_answers_v3.py   -> αν το διακόψεις, συνεχίζει από εκεί που έμεινε"""
+"""Answers the same 17 test questions with the final system (v3), to compare it with the baseline.
+   Writes eval/answers_v3.jsonl and an empty grading sheet. Continues if interrupted.
+   python src/run_answers_v3.py"""
 import csv, json, time
 from pathlib import Path
 from golden import load, read_jsonl
@@ -9,17 +10,17 @@ from pipeline import free_models, generate, messages, prepare
 log, src = Path("eval/answers_v3.jsonl"), Path("eval/answer_sources_v3.json")
 questions = [q for q in load()[0] if q.get("gen")]
 
-saved = json.loads(src.read_text(encoding="utf-8")) if src.exists() else {}      # Φάση 1: πηγές
+saved = json.loads(src.read_text(encoding="utf-8")) if src.exists() else {}      # Phase 1: sources
 for q in questions:
     if q["q"] not in saved:
         t = time.time()
         sources, plan, _ = prepare(q["q"])
         saved[q["q"]] = {"sources": sources, "plan": plan, "seconds": round(time.time() - t)}
         src.write_text(json.dumps(saved, ensure_ascii=False), encoding="utf-8")
-        print(f"πηγές για {q['id']} σε {saved[q['q']]['seconds']} δευτερόλεπτα, πλάνο: {plan['where']}", flush=True)
+        print(f"sources for {q['id']} in {saved[q['q']]['seconds']} s, plan: {plan['where']}", flush=True)
 free_models()
 
-done = {a["id"] for a in read_jsonl(log)} if log.exists() else set()             # Φάση 2: απαντήσεις
+done = {a["id"] for a in read_jsonl(log)} if log.exists() else set()             # Phase 2: answers
 todo = [q for q in questions if q["id"] not in done]
 for n, q in enumerate(todo, 1):
     t, s = time.time(), saved[q["q"]]
@@ -30,7 +31,7 @@ for n, q in enumerate(todo, 1):
            "warnings": warnings, "tokens_in": tokens_in, "tokens_out": tokens_out, "seconds": round(time.time() - t)}
     with log.open("a", encoding="utf-8") as f:
         f.write(json.dumps(rec, ensure_ascii=False) + "\n")
-    print(f"v3 {n}/{len(todo)} {q['id']} σε {rec['seconds']} δευτερόλεπτα, {tokens_in}+{tokens_out} tokens", flush=True)
+    print(f"v3 {n}/{len(todo)} {q['id']} in {rec['seconds']} s, {tokens_in}+{tokens_out} tokens", flush=True)
 
 out = Path("eval/grades_v3.csv")
 if not out.exists():

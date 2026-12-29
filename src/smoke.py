@@ -1,7 +1,10 @@
+"""Quick check that the index works: 6 easy questions, is a correct source in the top 5?
+   This is a sanity check, not an evaluation.
+   python src/smoke.py"""
 from search import search
 
 EN, EL, LAW, ATT = "NIS2 Directive", "Οδηγία NIS2", "Ν. 5160/2024", "MITRE ATT&CK"
-CASES = [  # (ερώτηση, σωστές πηγές)
+CASES = [  # (question, correct sources)
     ("What cybersecurity risk-management measures must entities take?", {(EN, "Article 21"), (EL, "Άρθρο 21"), (LAW, "Άρθρο 15")}),
     ("Μέσα σε πόσο χρόνο πρέπει να αναφερθεί ένα σημαντικό περιστατικό;", {(EN, "Article 23"), (EL, "Άρθρο 23"), (LAW, "Άρθρο 16")}),
     ("Ποιες είναι οι υποχρεώσεις της διοίκησης για την κυβερνοασφάλεια;", {(EN, "Article 20"), (EL, "Άρθρο 20"), (LAW, "Άρθρο 14")}),

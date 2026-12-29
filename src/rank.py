@@ -1,4 +1,5 @@
-"""Τα κομμάτια του retrieval που δεν χρειάζονται βάση: BM25, RRF, reranker."""
+"""Ranking methods that do not need the database: BM25, Reciprocal Rank Fusion and the reranker.
+   Reranker scores are kept in data/cache, so that no pair is scored twice."""
 import hashlib, json, re, unicodedata
 from functools import lru_cache
 from pathlib import Path
@@ -8,7 +9,7 @@ from rank_bm25 import BM25Okapi
 RERANKER = "BAAI/bge-reranker-v2-m3"
 RERANK_CACHE = Path("data/cache/rerank.json")
 EL, EN = snowballstemmer.stemmer("greek"), snowballstemmer.stemmer("english")
-TOKEN = re.compile(r"[tm]\d{4}(?:\.\d{3})?|\w+")      # το T1059.001 μένει ένα token
+TOKEN = re.compile(r"[tm]\d{4}(?:\.\d{3})?|\w+")      # T1059.001 stays one token
 
 def tokenize(text):
     text = unicodedata.normalize("NFD", text.lower())
@@ -23,7 +24,7 @@ class Bm25:
         return [int(i) for i in scores.argsort(kind="stable")[::-1][:n] if scores[i] > 0]
 
 def rrf(rankings, n, k=60):
-    """Reciprocal Rank Fusion: κάθε λίστα δίνει 1/(k+θέση) σε κάθε αποτέλεσμα."""
+    """Reciprocal Rank Fusion: each list gives 1/(k+position) to each result."""
     score = {}
     for ranking in rankings:
         for pos, i in enumerate(ranking, 1):
@@ -36,7 +37,7 @@ def reranker():
     return CrossEncoder(RERANKER, max_length=1024)
 
 def rerank(question, ids, texts):
-    """Ξαναδιαβάζει κάθε ζευγάρι (ερώτηση, chunk) και τα ταξινομεί από την αρχή."""
+    """Reads each (question, chunk) pair again and sorts the chunks from scratch."""
     cache = json.loads(RERANK_CACHE.read_text()) if RERANK_CACHE.exists() else {}
     key = {i: hashlib.sha1(f"{question}\0{texts[i]}".encode("utf-8")).hexdigest() for i in ids}
     todo = [i for i in ids if key[i] not in cache]

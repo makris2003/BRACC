@@ -1,16 +1,16 @@
-"""Συγκρίνει τις μεθόδους retrieval στις ίδιες ερωτήσεις.
-   python src/evaluate.py              -> όλα εκτός από τον reranker (γρήγορο)
-   python src/evaluate.py --rerank     -> μαζί και ο reranker (αργό την πρώτη φορά)"""
+"""Compares the retrieval methods on the same questions (recall@5 and MRR@10).
+   python src/evaluate.py              -> everything except the reranker (fast)
+   python src/evaluate.py --rerank     -> with the reranker (slow the first time)"""
 import csv, json, sys
 from pathlib import Path
 from golden import load, matches, read_jsonl
 from rank import Bm25, rerank, rrf
 from store import embed, embed_docs
 
-K, POOL = 5, 20      # αποφασίστηκαν ΠΡΙΝ δούμε αποτελέσματα και δεν τα πειράζουμε
+K, POOL = 5, 20      # chosen BEFORE seeing any results, and not tuned
 
 golden, law_map = load()
-golden = [q for q in golden if q["gold"]]            # οι ερωτήσεις χωρίς απάντηση μετρώνται στο LLM
+golden = [q for q in golden if q["gold"]]            # questions without an answer are for the LLM test
 unverified = [q["id"] for q in golden if not q["verified"]]
 qvecs = embed([q["q"] for q in golden])
 
@@ -23,7 +23,7 @@ for name, chunks in sets.items():
     index[name] = (chunks, texts, embed_docs(texts), Bm25(texts))
 
 def run(config, qi):
-    """Γυρνά τις θέσεις των chunks, από το καλύτερο στο χειρότερο."""
+    """Returns chunk positions, from best to worst."""
     which, method = config
     chunks, texts, vecs, bm = index[which]
     question = golden[qi]["q"]
@@ -47,9 +47,9 @@ for config in CONFIGS:
     recalls, rrs = [], []
     for qi, q in enumerate(golden):
         ids, chunks = run(config, qi), index[config[0]][0]
-        # recall@5: πόσα από όσα χρειάζεται η ερώτηση βρέθηκαν στα 5 πρώτα
+        # recall@5: share of the sources the question needs that are in the top 5
         got = [any(matches(n, chunks[i], law_map) for i in ids[:K]) for n in q["gold"]]
-        # MRR: 1/θέση του πρώτου σωστού
+        # MRR: 1/position of the first correct chunk
         first = next((p for p, i in enumerate(ids[:10], 1)
                       if any(matches(n, chunks[i], law_map) for n in q["gold"])), None)
         recalls.append(sum(got) / len(got)); rrs.append(1 / first if first else 0)
@@ -64,7 +64,7 @@ for config in CONFIGS:
     rows.append(row)
 
 base = next(r for r in rows if r["config"] == "article / dense")["_r"]
-for r in rows:                                       # σε πόσες ερωτήσεις κερδίζει ή χάνει από τη Μέρα 1
+for r in rows:                                       # questions won or lost against the dense baseline
     r["win/loss"] = f"+{sum(a > b for a, b in zip(r['_r'], base))}/-{sum(a < b for a, b in zip(r['_r'], base))}"
     del r["_r"]
 fmt = lambda v: f"{v:.2f}" if isinstance(v, float) else str(v)
@@ -77,6 +77,6 @@ with open("eval/retrieval_results.csv", "w", newline="", encoding="utf-8-sig") a
     w = csv.DictWriter(f, cols); w.writeheader(); w.writerows({c: fmt(r[c]) for c in cols} for r in rows)
 with open("eval/retrieval_details.jsonl", "w", encoding="utf-8") as f:
     f.writelines(json.dumps(d, ensure_ascii=False) + "\n" for d in details)
-print(f"\n{len(golden)} ερωτήσεις. Μία ερώτηση = {1/len(golden):.3f} στο recall@5.")
+print(f"\n{len(golden)} questions. One question = {1/len(golden):.3f} of recall@5.")
 if unverified:
-    print("ΠΡΟΣΟΧΗ: δεν έχεις ελέγξει ακόμα:", ", ".join(unverified))
+    print("WARNING: not verified yet:", ", ".join(unverified))
