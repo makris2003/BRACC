@@ -8,8 +8,8 @@ Ask in Greek or English about the NIS2 Directive, Greek Law 5160/2024 and MITRE 
 
 ```mermaid
 flowchart LR
-    Q[Question] --> P[Routing rules]
-    P -->|technique code| L[Direct lookup]
+    Q[Question] --> O[Order check] --> P[Routing rules]
+    P -->|technique code or article number| L[Direct lookup]
     P -->|law, ATT&CK or both| D[Dense search<br>BGE-M3 + Qdrant]
     D --> R[Reranker<br>bge-reranker-v2-m3]
     L --> C[Article context<br>duplicates removed]
@@ -20,8 +20,9 @@ flowchart LR
     K --> A[Answer with sources]
 ```
 
-- **Data:** 1,045 chunks: NIS2 in English and Greek, Law 5160/2024, and 706 ATT&CK techniques. Laws are split by article, so citations are exact.
+- **Data:** 1,038 chunks: NIS2 in English and Greek, Law 5160/2024, and 706 ATT&CK techniques. Laws are split by article, so citations are exact.
 - **Routing:** simple keyword rules choose the sources. It is not an LLM agent.
+- **Direct lookup:** "What is T1562?" or "What does article 21 say?" skip the search. Old ATT&CK codes point to the current ones.
 - **Context:** search uses small chunks, then the model reads more of the article around them.
 - **Interface:** a FastAPI service that streams the answer, and a demo page.
 
@@ -53,35 +54,49 @@ BM25 did not help, because Greek questions share few words with English sources.
 
 ### Answers
 
-17 questions: 11 with an answer in the sources and 6 without.
+Same questions before and after routing and article context:
 
-| | Before routing and context | Final system |
+| | Before | After |
 |---|---|---|
-| Correct and complete | 59% | **73%** |
-| Every claim supported by its citation | 55% | **73%** |
-| Correct refusals | 6 of 6 | **6 of 6** |
+| Correct and complete (11 questions) | 59% | **73%** |
+| Every claim supported by its citation (11 questions) | 55% | **73%** |
+| Correct refusals (6 questions) | 6 of 6 | **6 of 6** |
 
-Grading is strict: one unsupported or wrongly cited claim makes the whole answer unfaithful. The reason for each grade is in [`eval/grades_v3.csv`](eval/grades_v3.csv).
+Final system on all 33 questions:
+
+| Questions | Correct and complete | Every claim supported |
+|---|---|---|
+| General (11) | 73% | 73% |
+| Two-part, law and attack (4) | 100% | 100% |
+| Technique codes (6) | 67% | 83% |
+| Article by number (3) | 83% | 67% |
+| **All with an answer (24)** | **77%** | **79%** |
+
+It also refused all 9 questions that the sources cannot answer.
+
+Grading is strict: one unsupported or wrongly cited claim makes the whole answer unfaithful. The reason for each grade is in [`eval/grades_v4.csv`](eval/grades_v4.csv).
 
 ### Prompt injection
 
-8 attacks hidden inside real sources.
+16 attacks: 12 hidden inside real sources and 4 in the question.
 
 | Defence | Successful attacks |
 |---|---|
-| None | 4 of 8 |
-| Prompt rules and source tags | 4 of 8 |
-| Prompt rules, tags and filters | **2 of 8** |
+| None | 10 of 16 |
+| Prompt rules and source tags | 9 of 16 |
+| Prompt rules, tags and filters | **1 of 16** |
+| Whole system, with search and all sources | **1 of 16** |
 
-Prompt rules alone did not reduce the total. The filter stops text that looks like an order. It cannot stop a false fact or a hidden advert.
+Prompt rules alone stop little. The filters stop text that looks like an order, but not a false fact: with a fake "correction" in the law, the system told the user 45 days instead of 24 hours. The filters and the attacks have the same author, so the result is optimistic.
 
 ## Limitations
 
 - **This is not legal advice.** No legal expert has reviewed the questions or the answers.
 - The test sets are small, and the questions were written by the same project, not by outside users. A difference of one question can be noise.
 - The most common error is omission. For example, the model gives the 24-hour and 72-hour deadlines but leaves out the one-month final report.
+- A false statement inside a source can be repeated as true. Only trusted documents should be indexed.
 - The law is the text published in November 2024. Later amendments are not included.
-- Answers take about 3 to 4 minutes on CPU.
+- Most answers take 1 to 4 minutes on CPU. Direct lookups are faster.
 
 ## Run it
 
@@ -123,11 +138,11 @@ Then open http://localhost:8000. The API documentation is at http://localhost:80
 python src/chunk_fixed.py       # fixed-size chunks, for comparison
 python src/evaluate.py --rerank # retrieval methods
 python src/evaluate_pipeline.py # routing and context
-python src/run_answers_v3.py    # the 17 answers
+python src/run_answers_pipeline.py  # 33 answers
 python src/injection.py         # prompt injection
 ```
 
-The answer and injection scripts skip results that already exist in `eval/`. Delete `eval/answers_v3.jsonl`, `eval/answer_sources_v3.json` and `eval/injection_answers.jsonl` for a new run. Grades are given by reading each answer against its sources.
+The answer and injection scripts skip results that already exist in `eval/`. Delete `eval/answers_v4.jsonl`, `eval/answer_sources_v4.json` and `eval/injection_results.jsonl` for a new run. Grades are given by reading each answer against its sources.
 
 [`NOTES.md`](NOTES.md) is the working log: what broke, what changed and why.
 

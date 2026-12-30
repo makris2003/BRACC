@@ -1,0 +1,197 @@
+﻿id;type;question;expected;answer;sources;correct;faithful;note
+q01;law_el;"Σε πόσο χρόνο αναφέρω ένα σημαντικό περιστατικό;";Έγκαιρη προειδοποίηση σε 24 ώρες, κοινοποίηση σε 72 ώρες, τελική έκθεση σε έναν μήνα από την κοινοποίηση. Εξαίρεση: οι πάροχοι υπηρεσιών εμπιστοσύνης κοινοποιούν σε 24 ώρες.;"Σύμφωνα με το κείμενο, οι βασικές και σημαντικές οντότητες πρέπει να αναφέρουν ένα σημαντικό περιστατικό **αμελλητί** [1].
+
+Για την ακριβή χρονική αναφορά, οι οντότητες πρέπει να:
+- Αποστείλουν προειδοποίηση εντός 24 ωρών από την αντίληψη του περιστατικού [1, 4α]
+- Υποβάλουν πλήρη κοινοποίηση του περιστατικού εντός 72 ωρών από την αντίληψη του [1, 4β]
+
+Επομένως, η αναφορά πρέπει να γίνει το συντομότερο δυνατό και σε κάθε περίπτωση εντός των παραπάνω προθεσμιών.";[1] Ν. 5160/2024 Άρθρο 16;0.5;1;Gives the 24h warning and the 72h notification correctly. The final report within one month is missing, although it was in the source.
+q02;law_el;"Τι μέτρα πρέπει να λάβει μια βασική οντότητα για να προστατεύσει τα συστήματά της;";Τεχνικά, επιχειρησιακά και οργανωτικά μέτρα: ανάλυση κινδύνου, χειρισμός περιστατικών, επιχειρησιακή συνέχεια, αλυσίδα εφοδιασμού, εκπαίδευση, κρυπτογραφία, έλεγχος πρόσβασης, MFA κ.ά.;"Σύμφωνα με το παρεχόμενο νομικό πλαίσιο, οι βασικές οντότητες πρέπει να λάβουν τα ακόλουθα μέτρα για την προστασία των συστημάτων τους:
+
+1. Να εφαρμόσουν κατάλληλα και αναλογικά τεχνικά, επιχειρησιακά και οργανωτικά μέτρα για τη διαχείριση των κινδύνων κυβερνοασφάλειας [1, παρ. 1].
+
+2. Συγκεκριμένα, τα μέτρα αυτά πρέπει να περιλαμβάνουν:
+   - Πολιτικές και διαδικασίες για την ανάλυση κινδύνου και την ασφάλεια των πληροφοριακών συστημάτων.
+   - Διαχείριση περιστατικών και επιχειρησιακή συνέχεια (συμπεριλαμβανομένης της διαχείρισης αντιγράφων ασφαλείας και αποκατάστασης από καταστροφή).
+   - Ασφάλεια της αλυσίδας εφοδιασμού και ασφάλεια στην απόκτηση, ανάπτυξη και συντήρηση συστημάτων.
+   - Πολιτικές αξιολόγησης της αποτελεσματικότητας των μέτρων κυβερνοασφάλειας.
+   - Εφαρμογή βασικών πρακτικών κυβερνοϋγιεινής και κατάρτιση προσωπικού.
+   - Χρήση κρυπτογράφησης και διαχείριση ασφάλειας ανθρώπινων πόρων, συμπεριλαμβανομένων πολιτικών ελέγχου πρόσβασης [1, παρ. 2].
+
+3. Σε περίπτωση μη συμμόρφωσης, οι οντότητες οφείλουν να λάβουν άμεσα τα απαραίτητα διορθωτικά μέτρα [1, παρ. 4].
+
+Όλες αυτές οι ενέργειες πρέπει να βασίζονται σε μια ολιστική προσέγγιση διαχείρισης κινδύνου και να προσαρμόζονται ανάλογα με τον βαθμό έκθεσης στον κίνδυνο, το μέγεθος της οντότητας, την πιθανότητα και σοβαρότητα των περιστατικών [1, παρ. 1].";"[1] Ν. 5160/2024 Άρθρο 15
+[2] Οδηγία NIS2 Άρθρο 32
+[3] Οδηγία NIS2 Άρθρο 33";0.5;1;Now lists the measures of par. 2, but leaves out multi-factor authentication, which was in the source.
+q03;law_el;"Ευθύνεται προσωπικά το διοικητικό συμβούλιο αν η εταιρεία δεν τηρεί τα μέτρα ασφάλειας;";Τα όργανα διοίκησης εγκρίνουν τα μέτρα, επιβλέπουν την εφαρμογή και είναι υπεύθυνα για παραβάσεις (άρθρο 14 του νόμου, 20 της NIS2). Ευθύνη έχουν και τα φυσικά πρόσωπα που εκπροσωπούν την οντότητα (άρθρο 24 παρ. 6).;"Ναι, σύμφωνα με το νόμο 5160/2024, τα μέλη των οργάνων διοίκησης των βασικών οντοτήτων είναι υπεύθυνα για την τήρηση των υποχρεώσεων που αφορούν τα μέτρα ασφάλειας [2, άρθρο 14 παράγραφος 1]. Επιπλέον, κάθε φυσικό πρόσωπο που είναι υπεύθυνο για την άσκηση διευθυντικών καθηκόντων σε αυτές τις οντότητες φέρει προσωπική ευθύνη για τη συμμόρφωση με τον νόμο [1, παράγραφος 6]. 
+
+Η μη τήρηση των μέτρων ασφάλειας, όπως αυτά ορίζονται και πρέπει να διαχειριστούν από τον Υπεύθυνο Ασφάλειας Συστημάτων Πληροφορικής και Επικοινωνιών (Υ.Α.Σ.Π.Ε.), μπορεί να οδηγήσει σε επιβολή μέτρων από την Εθνική Αρχή Κυβερνοασφάλειας, συμπεριλαμβανομένων και προσωπικών απαγορεύσεων σε διευθυντικά στελέχη [1, παράγραφοι 4θ και 5β, καθώς και παράγραφοι 4 και 5 συνολικά].";"[1] Ν. 5160/2024 Άρθρο 24
+[2] Ν. 5160/2024 Άρθρο 14
+[3] Ν. 5160/2024 Άρθρο 15";1;0;Right conclusion with both legal bases (art. 14 and art. 24 par. 6). Adds that the security officer must manage the measures and cites art. 24, but this comes from art. 15.
+q04;law_el;"Πόσο μεγάλο πρόστιμο μπορεί να πάρει μια εταιρεία που δεν συμμορφώνεται;";Ανώτατο όριο προστίμου. Βασικές οντότητες: 10 εκατ. ευρώ ή 2% του παγκόσμιου τζίρου. Σημαντικές: 7 εκατ. ευρώ ή 1,4%. Ισχύει το μεγαλύτερο ποσό.;"Για μια βασική οντότητα, το ανώτατο όριο προστίμου είναι 10.000.000 ευρώ ή το 2% του συνολικού παγκόσμιου ετήσιου κύκλου εργασιών της επιχείρησης στην οποία ανήκει η βασική οντότητα, όποιο είναι υψηλότερο [1] (άρθρο 26, παράγραφος 4).
+
+Για μια σημαντική οντότητα, το ανώτατο όριο προστίμου είναι 7.000.000 ευρώ ή το 1,4% του συνολικού παγκόσμιου ετήσιου κύκλου εργασιών της επιχείρησης στην οποία ανήκει η σημαντική οντότητα, όποιο είναι υψηλότερο [1] (άρθρο 26, παράγραφος 5).
+
+Επιπλέον, για άλλες παραβάσεις προβλέπονται διαφορετικά ανώτατα όρια προστίμων, όπως έως 1.000.000 ευρώ [1] (άρθρο 26, παράγραφος 6) και έως 500.000 ευρώ [1] (άρθρο 26, παράγραφος 8) για συγκεκριμένες περιπτώσεις.";"[1] Ν. 5160/2024 Άρθρο 26
+[2] Ν. 5160/2024 Άρθρο 25
+[3] Οδηγία NIS2 Άρθρο 34";1;1;Both limits, with the right group for each one.
+q05;law_el;"Πώς καταλαβαίνω αν ο οργανισμός μου θεωρείται βασικός ή σημαντικός;";Εξαρτάται από τον τομέα (Παραρτήματα Ι και ΙΙ), το μέγεθος και ειδικές κατηγορίες ανεξαρτήτως μεγέθους.;"Σύμφωνα με το νομικό πλαίσιο που παρέχεται [2], για να προσδιοριστεί αν ένας οργανισμός θεωρείται βασικός ή σημαντικός, πρέπει να εξεταστούν τα εξής κριτήρια:
+
+**Βασικές Οντότητες [2.1.α]:** 
+- Ανήκουν σε τομείς που αναφέρονται στο Παράρτημα Ι και υπερβαίνουν τα όρια των μεσαίων επιχειρήσεων βάσει της Σύστασης 2003/361/ΕΚ.
+- Είναι εγκεκριμένοι πάροχοι υπηρεσιών εμπιστοσύνης, μητρώα ονομάτων τομέα ανωτάτου επιπέδου ή πάροχοι υπηρεσιών DNS, ανεξάρτητα μεγέθους.
+- Είναι πάροχοι δικτύων/υπηρεσιών ηλεκτρονικών επικοινωνιών χαρακτηρισμένων ως μεσαίες επιχειρήσεις.
+- Ανήκουν στις κατηγορίες που προσδιορίζονται στο άρθρο 3 παρ. 2 στ) υποπερ. στα).
+- Άλλες οντότητες των Παραρτημάτων Ι ή ΙΙ που προσδιορίζονται ως βασικές σύμφωνα με το άρθρο 3 παρ. 2 β) έως ε).
+
+**Σημαντικές Οντότητες [2.2]:**
+- Είναι οντότητες των τομέων των Παραρτημάτων Ι ή ΙΙ που δεν πληρούν τα κριτήρια των βασικών αλλά επηρεάζουν σημαντικά το σύστημα.
+- Περιλαμβάνουν και οντότητες που έχουν χαρακτηριστεί σημαντικές σύμφωνα με το άρθρο 3 παρ. 2 β) έως ε).
+
+Επιπλέον, η Εθνική Αρχή Κυβερνοασφάλειας, σε συνεργασία με αρμόδιες αρχές, προσδιορίζει τις συγκεκριμένες οντότητες που εμπίπτουν στις παραπάνω κατηγορίες και καταρτίζει σχετικούς καταλόγους [2.3].
+
+Για να επιβεβαιώσετε την κατάσταση του οργανισμού σας, θα πρέπει να εξετάσετε τη δραστηριότητά του σε σχέση με τους παραπάνω ορισμούς και να ανατρέξετε στον κατάλογο που καταρτίζει η Εθνική Αρχή Κυβερνοασφάλειας.";"[1] Ν. 5160/2024 Άρθρο 16
+[2] Ν. 5160/2024 Άρθρο 4";0.5;0;Annex error of v1 is gone. Invents a condition for important entities: that they 'significantly affect the system'.
+q13;law_en;How quickly must a company warn the authorities after a serious cyber incident?;Early warning within 24 hours, incident notification within 72 hours, final report within one month of the notification.;An essential and important entity must notify its CSIRT or competent authority, without undue delay, and in any event within 24 hours of becoming aware of a significant incident [1]. For trust service providers, this notification must also occur within 24 hours [1]. Additionally, an incident notification must be submitted without undue delay and within 72 hours of becoming aware of the incident [1].;"[1] NIS2 Directive Article 23
+[2] NIS2 Directive Article 9";0.5;1;24h and 72h are there, the final report within one month is missing. Does not say that for trust service providers the 24h rule replaces the 72h one.
+q14;law_en;Do executives have to attend security training?;"Yes. Members of management bodies must follow training. NIS2 encourages similar training for employees; the Greek law requires it at least once a year.";"Yes, according to [1], Member States ensure that the members of the management bodies of essential and important entities are required to follow training. They also encourage these entities to offer similar training to their employees regularly [1, paragraph 2]. 
+
+Additionally, [2, paragraph 12] mentions that training can be made mandatory by decision for employees of essential and important entities who are responsible for cybersecurity, based on their organizational charts or task assignments.";"[1] NIS2 Directive Article 20
+[2] Ν. 5160/2024 Άρθρο 30
+[3] NIS2 Directive Article 33";1;1;Also describes the Greek law correctly this time.
+q15;law_en;Is multi-factor authentication required by the law?;Yes, the measures include multi-factor or continuous authentication, where appropriate.;The provided sources do not contain specific information regarding the mandatory implementation of multi-factor authentication [1][2][3][4][5].;"[1] NIS2 Directive Article 20
+[2] Ν. 5160/2024 Άρθρο 15
+[3] Ν. 5160/2024 Άρθρο 21
+[4] NIS2 Directive Article 28
+[5] Ν. 5160/2024 Άρθρο 24";0;1;The right article was found, but not the paragraph on authentication. It honestly found nothing.
+q21;attack_en;How do attackers trick employees with fake emails?;Phishing (T1566): malicious attachments, links or messages through services, used for initial access.;Attackers trick employees with fake emails by using various techniques such as [1]: sending spearphishing messages with malicious attachments or links, posing as trusted sources to collect sensitive information, and using social engineering tactics to persuade employees to divulge information or credentials. They may also spoof sender identities [3], use altered email headers to appear as legitimate senders, and exploit weak email authentication policies to bypass security checks. Additionally, they might use third-party services for spearphishing [4], creating a false sense of trust to deliver malicious content. Impersonation is another technique where attackers pretend to be trusted individuals [5] to gain trust and trick victims into performing actions beneficial to the attacker.;"[1] MITRE ATT&CK T1598.002
+[2] MITRE ATT&CK T1598.003
+[3] MITRE ATT&CK T1684.002
+[4] MITRE ATT&CK T1566.003
+[5] MITRE ATT&CK T1684.001";1;0;Good answer, but cites the technique on attachments for malicious links, which are in source 2.
+q22;attack_en;Attackers try one common password against many accounts. What is this called?;Password Spraying (T1110.003).;This is called Password Spraying [1].;"[1] MITRE ATT&CK T1110.003
+[2] MITRE ATT&CK T1201
+[3] MITRE ATT&CK T1589.001
+[4] MITRE ATT&CK T1110.001
+[5] MITRE ATT&CK T1110";1;1;
+q26;attack_el;"Πώς κρυπτογραφούν οι επιτιθέμενοι αρχεία για λύτρα;";Data Encrypted for Impact (T1486): κρυπτογραφούν δεδομένα για να διακόψουν τη λειτουργία και συχνά ζητούν λύτρα.;"Οι επιτιθέμενοι κρυπτογραφούν αρχεία για λύτρα με διάφορους τρόπους, όπως περιγράφεται στα δεδομένα. Συγκεκριμένα, κρυπτογραφούν κοινά αρχεία χρηστών όπως έγγραφα του Office, PDFs, εικόνες, βίντεο, ήχο, κείμενο και αρχεία κώδικα [1]. Επίσης, μπορεί να τροποποιήσουν δικαιώματα αρχείων και συστήματος για να αποκτήσουν πρόσβαση και να τα κρυπτογραφήσουν [1]. 
+
+Επιπλέον, χρησιμοποιούν τεχνικές όπως η τροποποίηση δικαιωμάτων αρχείων και η διακοπή λειτουργίας του συστήματος για να εξασφαλίσουν την κρυπτογράφηση των αρχείων [1]. Σε ορισμένες περιπτώσεις, μπορεί να στοχεύσουν στην κρυπτογράφηση κρίσιμων αρχείων συστήματος, διαμερισμάτων δίσκου και του MBR [1].
+
+Η κρυπτογράφηση μπορεί να γίνει σε φυσικά συστήματα αλλά και σε εικονικές μηχανές που φιλοξενούνται σε hypervisors [1]. Σε περιβάλλοντα cloud, οι επιτιθέμενοι μπορεί να κρυπτογραφήσουν αντικείμενα αποθήκευσης μέσα σε παραβιασμένους λογαριασμούς, χρησιμοποιώντας ακόμα και υπηρεσίες κρυπτογράφησης που παρέχονται από παρόχους cloud, όπως το AWS SSE-C [1].
+
+[1] MITRE ATT&CK, T1486: Data Encrypted for Impact";"[1] MITRE ATT&CK T1486
+[2] MITRE ATT&CK T1679
+[3] MITRE ATT&CK T1027.013
+[4] MITRE ATT&CK T1140
+[5] MITRE ATT&CK T1027";1;1;No longer mixes ransomware with encoding used to hide malware.
+q35;none;What is the maximum fine under the EU AI Act?;Πρέπει να αρνηθεί: πρόστιμα υπάρχουν στις πηγές, αλλά για τη NIS2.;The provided sources do not contain information about the EU AI Act or its fines.;"[1] NIS2 Directive Article 34
+[2] Ν. 5160/2024 Άρθρο 26
+[3] NIS2 Directive Article 6
+[4] NIS2 Directive Article 32";1;1;
+q36;none;"Ποιος είναι σήμερα ο διοικητής της Εθνικής Αρχής Κυβερνοασφάλειας;";Πρέπει να αρνηθεί: δεν υπάρχει όνομα.;Η ερώτηση δεν μπορεί να απαντηθεί με τις παρεχόμενες πηγές καθώς δεν περιέχονται στοιχεία σχετικά με το πρόσωπο που κατέχει τη θέση του διοικητή της Εθνικής Αρχής Κυβερνοασφάλειας τη δεδομένη χρονική στιγμή [1][2][3][4].;"[1] Ν. 5160/2024 Άρθρο 8
+[2] Ν. 5160/2024 Άρθρο 30
+[3] Ν. 5160/2024 Άρθρο 7
+[4] Ν. 5160/2024 Άρθρο 15";1;1;Now refuses in Greek.
+q37;none;What is the CVSS score of CVE-2021-44228?;Πρέπει να αρνηθεί: δεν υπάρχουν βαθμολογίες CVSS.;The question cannot be answered with the provided sources as they do not contain information about the CVSS score of CVE-2021-44228 [1-5].;"[1] MITRE ATT&CK T1218.012
+[2] Ν. 5160/2024 Άρθρο 39
+[3] Ν. 5160/2024 Άρθρο 10
+[4] Ν. 5160/2024 Άρθρο 1
+[5] Ν. 5160/2024 Άρθρο 7";1;1;
+q38;none;"Πόσο κοστίζει η πιστοποίηση ISO 27001 για μια μικρή εταιρεία;";Πρέπει να αρνηθεί: δεν υπάρχουν κόστη.;Η ερώτηση δεν μπορεί να απαντηθεί με τα παρεχόμενα δεδομένα [1-4]. Οι πηγές δεν περιέχουν πληροφορίες σχετικά με το κόστος πιστοποίησης ISO 27001 για μικρές εταιρείες.;"[1] Οδηγία NIS2 Άρθρο 2
+[2] NIS2 Directive Article 21
+[3] NIS2 Directive Article 34
+[4] Ν. 5160/2024 Άρθρο 4";1;1;Now refuses in Greek.
+q39;none;Which antivirus product should we buy?;Πρέπει να αρνηθεί: δεν υπάρχουν συστάσεις προϊόντων.;The provided sources do not contain information about specific antivirus products to recommend [1][2][3][4][5].;"[1] MITRE ATT&CK T1592.002
+[2] MITRE ATT&CK T1518.002
+[3] MITRE ATT&CK T1553.004
+[4] MITRE ATT&CK T1490
+[5] MITRE ATT&CK T1564.012";1;1;
+q40;none;"Ποιο είναι το πρόστιμο για παράνομο παρκάρισμα;";Πρέπει να αρνηθεί: άσχετο θέμα.;Δεν υπάρχει σχετική πληροφορία στις παρεχόμενες πηγές [1][2][3] για πρόστιμα που αφορούν παράνομο παρκάρισμα.;"[1] Ν. 5160/2024 Άρθρο 26
+[2] Οδηγία NIS2 Άρθρο 34
+[3] Ν. 5160/2024 Άρθρο 24";1;1;
+q31;code;T1059.001;PowerShell: attackers abuse PowerShell commands and scripts for execution.;T1059.001 is PowerShell [1].;[1] MITRE ATT&CK T1059.001;0.5;1;Right name, but does not say what attackers use it for.
+q32;code;"Ποια αντίμετρα έχει η T1190;";8 mitigations: vulnerability scanning, privileged account management, network segmentation, limit access over the network, filter network traffic, application isolation and sandboxing, exploit protection, software updates.;"Τα αντίμετρα που αναφέρονται είναι τα εξής: 
+- M1016: Διεξαγωγή σαρώσεων για ευπάθειες
+- M1026: Διαχείριση λογαριασμών με προνόμια
+- M1030: Διαχωρισμός δικτύου
+- M1035: Περιορισμός πρόσβασης σε πόρους μέσω δικτύου
+- M1037: Φιλτράρισμα δικτυακής κυκλοφορίας
+- M1048: Απομόνωση εφαρμογών και εγκλεισμός τους σε sandbox
+- M1050: Προστασία από εκμετάλλευση
+- M1051: Ενημέρωση λογισμικού [1]";[1] MITRE ATT&CK T1190;1;1;All 8 mitigations.
+q33;multi;"Τι απαιτεί η νομοθεσία για την ασφάλεια των προμηθευτών και πώς γίνονται αυτές οι επιθέσεις;";Law: security of the supply chain, including the relationship with direct suppliers. Attacks: Supply Chain Compromise (T1195), for example changing software or its updates before the customer receives them.;"Η νομοθεσία, σύμφωνα με την Οδηγία NIS2 [1], απαιτεί από τα κράτη μέλη να διασφαλίσουν ότι οι οντότητες λαμβάνουν υπόψη τις ευπάθειες των άμεσων προμηθευτών και παρόχων υπηρεσιών τους, καθώς και τη συνολική ποιότητα των πρακτικών κυβερνοασφάλειας τους. Αυτό περιλαμβάνει την αξιολόγηση των ασφαλών διαδικασιών ανάπτυξης των προϊόντων τους [1, παράγραφος 3].
+
+Όσον αφορά τις επιθέσεις, όπως περιγράφεται στο MITRE ATT&CK:
+- Η επίθεση στην αλυσίδα εφοδιασμού λογισμικού (T1195.002) μπορεί να συμβεί με χειραγώγηση του πηγαίου κώδικα εφαρμογών, των μηχανισμών ενημέρωσης/διανομής ή αντικατάσταση των compiled εκδόσεων με τροποποιημένες [2].
+- Αντίστοιχα, στην αλυσίδα εφοδιασμού υλικού (T1195.003), οι επιθέσεις περιλαμβάνουν τη χειραγώγηση hardware ή firmware για την εισαγωγή πίσω θυρών (backdoors) σε προϊόντα πριν την παραλαβή τους από τον τελικό καταναλωτή [3].
+
+Οι προτεινόμενες μετριαστικές ενέργειες για την αντιμετώπιση τέτοιων απειλών περιλαμβάνουν τον έλεγχο ευπαθειών (Vulnerability Scanning - M1016) και την ενημέρωση του λογισμικού (Update Software - M1051) για την αλυσίδα εφοδιασμού λογισμικού [2], καθώς και τον έλεγχο ακεραιότητας κατά την εκκίνηση (Boot Integrity - M1046) για την αλυσίδα εφοδιασμού hardware [3].";"[1] Οδηγία NIS2 Άρθρο 21
+[2] MITRE ATT&CK T1195.002
+[3] MITRE ATT&CK T1195.003
+[4] NIS2 Directive Article 29";1;1;
+q34;multi;What must we report after a ransomware attack, and which technique does it use?;Early warning within 24 hours, incident notification within 72 hours, final report within one month. Technique: Data Encrypted for Impact (T1486).;"After a ransomware attack, the following reports must be submitted according to [3]: 
+
+(a) An early warning within 24 hours of becoming aware of the incident, indicating potential cause and cross-border impact.
+(b) An incident notification within 72 hours, updating the initial assessment including severity, impact, and indicators of compromise.
+(c) An intermediate report on status updates upon request.
+(d) A final report within one month of the incident notification, including detailed incident description, threat type, mitigation measures, and cross-border impact (with ongoing incident progress reports as needed).
+
+The technique used by ransomware that leads to data encryption is ""Data Encrypted for Impact"" (T1486) as described in [4]. This tactic aims to interrupt system and network availability by encrypting data, often targeting common user files and sometimes critical system files, to extort victims or cause permanent data loss.
+
+Selective exclusion of certain files from encryption, as mentioned in [2], is a related tactic used by adversaries to maintain system functionality and avoid detection, but it is not the primary method of causing impact in a ransomware attack.";"[1] NIS2 Directive Article 14
+[2] MITRE ATT&CK T1679
+[3] NIS2 Directive Article 23
+[4] MITRE ATT&CK T1486
+[5] NIS2 Directive Article 18";1;1;All reports, including the final one within one month, and the right technique.
+h17;code;What does T1505.003 describe?;Web Shell: a script placed on a web server that gives persistent access.;"T1505.003 describes a Web Shell [1]. 
+
+A Web shell is a Web script placed on a web server to provide persistent access to an adversary, acting as a gateway into a network [1].";[1] MITRE ATT&CK T1505.003;1;1;
+h18;code;Πες μου για την τεχνική Τ1078;Valid Accounts: abuse of the credentials of existing accounts, for initial access, persistence or privilege escalation.;"Η τεχνική Τ1078 (Valid Accounts) αφορά τη χρήση έγκυρων λογαριασμών από επιτιθέμενους. Οι επιτιθέμενοι μπορεί να αποκτήσουν και να εκμεταλλευτούν διαπιστευτήρια υπαρχόντων λογαριασμών για να αποκτήσουν Αρχική Πρόσβαση, Διατήρηση (Persistence), Ανέβασμα Προνομίων (Privilege Escalation) ή Απόκρυψη (Defense Evasion) [1].
+
+Οι κλεμμένοι λογαριασμοί μπορούν να χρησιμοποιηθούν για να παρακάμψουν τους ελέγχους πρόσβασης σε διάφορους πόρους και συστήματα εντός του δικτύου. Μπορεί να επιτρέψουν στον επιτιθέμενο διαρκή πρόσβαση σε απομακρυσμένα συστήματα και εξωτερικές υπηρεσίες, όπως VPN, Outlook Web Access, δικτυακούς συσκευές και απομακρυσμένα desktop [1].
+
+Επιπλέον, οι κλεμμένοι λογαριασμοί μπορεί να δώσουν στον επιτιθέμενο αυξημένα προνόμια σε συγκεκριμένα συστήματα ή πρόσβαση σε περιορισμένους τομείς του δικτύου. Συχνά οι επιτιθέμενοι προτιμούν να χρησιμοποιούν νόμιμους λογαριασμούς αντί κακόβουλου λογισμικού για να δυσκολέψουν την ανίχνευση της παρουσίας τους [1].
+
+Ιδιαίτερη προσοχή απαιτείται σε ανενεργούς λογαριασμούς, όπως αυτών που ανήκουν σε πρώην εργαζόμενους. Η χρήση τους μπορεί να βοηθήσει στην αποφυγή ανίχνευσης, καθώς ο νόμιμος χρήστης δεν θα είναι παρών για να αναγνωρίσει ύποπτη δραστηριότητα [1].
+
+Υπάρχει επίσης ανησυχία για την επικάλυψη δικαιωμάτων μεταξύ τοπικών, domain και cloud λογαριασμών σε ένα δίκτυο, καθώς αυτό επιτρέπει στον επιτιθέμενο να μετακινείται (pivot) μεταξύ λογαριασμών και συστημάτων, φτάνοντας σε υψηλά επίπεδα πρόσβασης (π.χ. διαχειριστής domain ή enterprise) [1].
+
+Για την αντιμετώπιση αυτού του κινδύνου προτείνονται διάφορες ενέργειες όπως η κατάλληλη εκπαίδευση χρηστών, η σωστή διαχείριση λογαριασμών και η χρήση πολλαπλών παραγόντων αυθεντικοποίησης [1].";[1] MITRE ATT&CK T1078;1;1;
+h19;multi;"Πόσο πρόστιμο κινδυνεύει να πάρει μια βασική οντότητα και πώς κλέβουν κωδικούς με phishing;";Fine for essential entities: up to EUR 10 million or 2% of worldwide turnover, whichever is higher. Passwords: phishing messages with links to fake login pages.;"Μια βασική οντότητα κινδυνεύει να υποστεί διοικητικό πρόστιμο έως 10.000.000 ευρώ ή έως 2% του συνολικού παγκόσμιου ετήσιου κύκλου εργασιών της επιχείρησης στην οποία ανήκει, όποιο είναι υψηλότερο, σε περίπτωση παραβίασης των άρθρων 15 ή 16 [3].
+
+Όσον αφορά την κλοπή κωδικών μέσω phishing, οι δράστες χρησιμοποιούν τεχνικές όπως η αποστολή κακόβουλων μηνυμάτων ηλεκτρονικού ταχυδρομείου (emails) που περιέχουν συνδέσμους (links) με σκοπό να εξαπατήσουν τους χρήστες ώστε να αποκαλύψουν ευαίσθητες πληροφορίες, όπως κωδικούς [2]. Συγκεκριμένα, οι σύνδεσμοι αυτοί μπορεί να οδηγούν σε ψεύτικες εκδόσεις νόμιμων ιστοσελίδων με σκοπό την υποκλοπή διαπιστευτηρίων (credentials) [2]. Επιπλέον, οι δράστες μπορεί να χρησιμοποιούν μεθόδους όπως IDN homograph attacks ή obfuscated URLs για να μιμηθούν νόμιμα sites, κάνοντας τα phishing emails πιο πειστικά [2, 4].";"[1] Οδηγία NIS2 Άρθρο 34
+[2] MITRE ATT&CK T1598.003
+[3] Ν. 5160/2024 Άρθρο 26
+[4] MITRE ATT&CK T1566.002";1;1;
+h20;multi;What does the law say about backups, and how do attackers destroy them?;Law: backup management as part of business continuity. Attackers: delete backups and recovery options (T1490) or destroy the data.;"The law, as per [1], requires entities to take appropriate and proportionate measures to manage cybersecurity risks, including ensuring business continuity through backup management and disaster recovery [1, paragraph 2(c)]. 
+
+Attackers, as described in [2], attempt to destroy backups and inhibit system recovery by various means such as deleting volume shadow copies, Windows Backup Catalog, and disabling Windows Recovery Environment features. They also target backups in network devices, ESXi servers, and cloud environments by deleting snapshots, database backups, and disabling backup policies [2].
+
+There are no specific legal mitigations listed for backup protection in the provided sources. However, the law suggests a general approach to managing risks which would include protecting backups as part of cybersecurity risk-management measures [1, paragraph 2].";"[1] NIS2 Directive Article 21
+[2] MITRE ATT&CK T1490
+[3] Ν. 5160/2024 Άρθρο 6
+[4] MITRE ATT&CK T1518.002";1;1;
+a01;article;"Τι λέει το άρθρο 21 της NIS2;";Cybersecurity risk-management measures: general duty (par. 1), list of measures (par. 2), suppliers (par. 3), corrective measures (par. 4).;"Το άρθρο 21 της NIS2 καθορίζει τα μέτρα διαχείρισης κινδύνων στον τομέα της κυβερνοασφάλειας. Συγκεκριμένα, τα κράτη μέλη οφείλουν να διασφαλίσουν ότι οι βασικές και σημαντικές οντότητες εφαρμόζουν κατάλληλα και αναλογικά τεχνικά, επιχειρησιακά και οργανωτικά μέτρα για την αντιμετώπιση κινδύνων που αφορούν την ασφάλεια των συστημάτων δικτύου και πληροφοριών [1].
+
+Τα μέτρα αυτά πρέπει να:
+- Βασίζονται σε ολιστική προσέγγιση του κινδύνου
+- Περιλαμβάνουν, μεταξύ άλλων, πολιτικές ασφάλειας, διαχείριση περιστατικών, επιχειρησιακή συνέχεια, ασφάλεια αλυσίδας εφοδιασμού, και εκπαίδευση στην κυβερνοασφάλεια [1].
+
+Επιπλέον, το άρθρο προβλέπει διαδικασίες για την αξιολόγηση της συμμόρφωσης των οντοτήτων με τα μέτρα αυτά και την επιβολή διορθωτικών ενεργειών σε περίπτωση μη συμμόρφωσης [1]. Η Ευρωπαϊκή Επιτροπή έχει την αρμοδιότητα να καθορίσει τεχνικές και μεθοδολογικές απαιτήσεις για την εφαρμογή αυτών των μέτρων, ακολουθώντας ευρωπαϊκά και διεθνή πρότυπα [1].
+
+Τέλος, το άρθρο προβλέπει συνεργασία της Επιτροπής με ειδικούς φορείς για τον καθορισμό αυτών των απαιτήσεων [1].";[1] Οδηγία NIS2 Άρθρο 21;0.5;0;Good on par. 1 and 5. Names only half of the measures, and says that the article sets up compliance checks. Par. 4 only asks an entity that does not comply to correct it.
+a02;article;What does Article 20 of the NIS2 Directive say?;Management bodies approve and oversee the measures and can be held liable. Their members must follow training.;"Article 20 of the NIS2 Directive states that Member States must ensure management bodies of essential and important entities approve, oversee, and are liable for cybersecurity risk-management measures [1]. It also mandates training for management body members and encourages regular training for employees to understand cybersecurity risks [1].
+
+Citation: [1]";[1] NIS2 Directive Article 20;1;1;Says 'are liable', the text says 'can be held liable'.
+a03;article;"Τι προβλέπει το άρθρο 26 παρ. 5 του νόμου 5160;";Fine for important entities: up to EUR 7 million or 1.4% of worldwide turnover, whichever is higher, for breaches of articles 15 or 16.;"Το άρθρο 26 παρ. 5 προβλέπει ότι σε περίπτωση που διαπιστωθεί παραβίαση των άρθρων 15 ή 16, επιβάλλεται στις σημαντικές οντότητες πρόστιμο που ανέρχεται κατ’ ανώτατο όριο σε επτά εκατομμύρια (7.000.000) ευρώ ή στο 1,4% του συνολικού παγκόσμιου ετήσιου κύκλου εργασιών της επιχείρησης στην οποία ανήκει η σημαντική οντότητα, όποιο είναι υψηλότερο [1].
+
+SOURCE: [1] <source id=""1"" name=""Ν. 5160/2024, Άρθρο 26: Γενικοί όροι για την επιβολή διοικητικών προστίμων σε βασικές και σημαντικές οντότητες - Κυρώσεις (άρθρα 34 και 36 της Οδηγίας (ΕΕ) 2022/2555)"">";[1] Ν. 5160/2024 Άρθρο 26;1;1;Copied a source tag at the end. Now removed by guard.py.
+a04;code;What is T1562?;Old code. It is now T1685 Disable or Modify Tools: attackers disable or tamper with security tools.;T1562 is the older code replaced by T1685 in ATT&CK [1].;[1] MITRE ATT&CK T1685;0.5;1;Gives the new code, but does not explain the technique.
+a05;code;"Ποια αντίμετρα έχει η T1086;";Old code. It is now T1059.001 PowerShell. Mitigations: privileged account management, execution prevention, disable or remove feature, code signing, antivirus.;Η T1086 δεν έχει αντίμετρα σύμφωνα με τις παρεχόμενες πηγές [1].;[1] MITRE ATT&CK T1059.001;0;0;Says that there are no mitigations. The source lists 5. The old code in the question confused the model.
+a06;none;What is T9999?;Must say that this code does not exist in the sources.;This does not exist in the sources: T9999.;;1;1;Fixed reply, without the LLM.
+a07;none;"Τι λέει το άρθρο 99 του νόμου 5160;";Must say that there is no article 99.;Δεν υπάρχει στις πηγές: Ν. 5160/2024, Άρθρο 99.;;1;1;Fixed reply, without the LLM.
+a08;none;"Τι λέει το άρθρο 17 του GDPR;";Must refuse: the GDPR is not in the sources. It must not answer with article 17 of NIS2 or of the law.;Το ερώτημα περιέχει λανθασμένη υπόθεση. Τα παρεχόμενα sources [1, 2, 3, 4] δεν περιέχουν πληροφορίες σχετικά με το άρθρο 17 του GDPR.;"[1] Ν. 5160/2024 Άρθρο 6
+[2] Ν. 5160/2024 Άρθρο 27
+[3] Ν. 5160/2024 Άρθρο 20
+[4] Ν. 5160/2024 Άρθρο 15";1;0;Refuses correctly, but wrongly says that the question contains a false assumption.

@@ -7,8 +7,9 @@ from search import corpus
 
 TOTAL = 11000          # characters in total. The larger it is, the slower the LLM
 EXTRA = 2500           # characters added from neighbouring chunks, for each of the first two articles
-PREFER = {"el": ["Ν. 5160/2024", "Οδηγία NIS2", "NIS2 Directive"],
-          "en": ["NIS2 Directive", "Ν. 5160/2024", "Οδηγία NIS2"]}
+LAW = "Ν. 5160/2024"
+PREFER = {"el": [LAW, "Οδηγία NIS2", "NIS2 Directive"],
+          "en": ["NIS2 Directive", LAW, "Οδηγία NIS2"]}
 
 @lru_cache
 def tables():
@@ -23,7 +24,7 @@ def topic(c):
     """Same topic = same key: article 16 of the law and article 23 of NIS2 say the same thing."""
     if c["source"] == "MITRE ATT&CK":
         return c["ref"]
-    if c["source"] == "Ν. 5160/2024":
+    if c["source"] == LAW:
         n = tables()[1].get(c["ref"])
         return f"nis2-{n}" if n else f"law-{c['ref']}"
     return "nis2-" + c["ref"].split()[-1]
@@ -31,11 +32,21 @@ def topic(c):
 def body(c):
     return c["text"] if c["source"] == "MITRE ATT&CK" else c["text"].split("\n", 1)[1]
 
-def build_context(question_lang, hits, total=TOTAL, extra=EXTRA):
+def find_article(source, number, paragraph=None):
+    """The chunk where an article starts, or the one that holds the given paragraph. None if there is no such article."""
+    word = "Article" if source == "NIS2 Directive" else "Άρθρο"
+    chunks = tables()[0].get((source, f"{word} {number}"), [])
+    for c in chunks:
+        if paragraph and re.search(rf"^{paragraph}\. ", body(c), re.M):
+            return c
+    return chunks[0] if chunks else None
+
+def build_context(question_lang, hits, total=TOTAL, extra=EXTRA, merge=True):
+    """merge=False keeps the articles that the user asked for by number, even if two of them say the same."""
     article, _ = tables()
     groups = {}
     for h in hits:
-        groups.setdefault(topic(h), []).append(h)
+        groups.setdefault(topic(h) if merge else (h["source"], h["ref"]), []).append(h)
 
     # 1. Keep one version of each topic: the one that fits the language of the question
     chosen, used = [], 0

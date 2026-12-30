@@ -1,15 +1,16 @@
 """Measures what routing and article context add to the baseline (dense search + reranker).
-   Uses the development questions and a held-out set (eval/holdout.jsonl).
+   Uses the development questions (dev), a held-out set (new, eval/holdout.jsonl) and questions that name
+   an article or an old technique code (lookup, from eval/extra.jsonl).
    python src/evaluate_pipeline.py   -> slow the first time (reranker), fast afterwards"""
 import csv, json, re, time
 from pathlib import Path
-from context import build_context
 from golden import load, matches, read_jsonl
-from pipeline import retrieve
+from pipeline import context_for, retrieve
 
 golden, law_map = load()
 passages = json.loads(Path("eval/passages.json").read_text(encoding="utf-8"))
-SETS = {"dev": [q for q in golden if q["gold"]], "new": read_jsonl("eval/holdout.jsonl")}
+SETS = {"dev": [q for q in golden if q["gold"]], "new": read_jsonl("eval/holdout.jsonl"),
+        "lookup": [q for q in read_jsonl("eval/extra.jsonl") if q["id"].startswith("a") and q["gold"]]}
 flat = lambda t: re.sub(r"\s+", " ", t)
 
 def score(q, sources):
@@ -30,7 +31,7 @@ for name, questions in SETS.items():
         t = time.time()
         old, _ = retrieve(q["q"], plan={"where": "all", "codes": [], "lang": "el"})   # the baseline: no routing
         new, plan = retrieve(q["q"])
-        full = build_context(plan["lang"], new)
+        full = context_for(new, plan)
         for config, src in zip(result, (old, new, full)):
             a, p = score(q, src)
             size = sum(len(s["text"]) for s in src)

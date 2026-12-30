@@ -36,15 +36,29 @@ def reranker():
     from sentence_transformers import CrossEncoder
     return CrossEncoder(RERANKER, max_length=1024)
 
+def _load_scores():
+    try:
+        return json.loads(RERANK_CACHE.read_text())
+    except FileNotFoundError:
+        return {}
+    except json.JSONDecodeError:
+        print(f"{RERANK_CACHE} is damaged. Starting with an empty one.")
+        return {}
+
+def _save_scores(cache):
+    RERANK_CACHE.parent.mkdir(parents=True, exist_ok=True)
+    tmp = RERANK_CACHE.with_suffix(".tmp")           # write to a temporary file first, so an interruption cannot damage it
+    tmp.write_text(json.dumps(cache))
+    tmp.replace(RERANK_CACHE)
+
 def rerank(question, ids, texts):
     """Reads each (question, chunk) pair again and sorts the chunks from scratch."""
-    cache = json.loads(RERANK_CACHE.read_text()) if RERANK_CACHE.exists() else {}
+    cache = _load_scores()
     key = {i: hashlib.sha1(f"{question}\0{texts[i]}".encode("utf-8")).hexdigest() for i in ids}
     todo = [i for i in ids if key[i] not in cache]
     if todo:
         scores = reranker().predict([(question, texts[i]) for i in todo], batch_size=4,
                                     show_progress_bar=False)
         cache.update({key[i]: float(s) for i, s in zip(todo, scores)})
-        RERANK_CACHE.parent.mkdir(parents=True, exist_ok=True)
-        RERANK_CACHE.write_text(json.dumps(cache))
+        _save_scores(cache)
     return sorted(ids, key=lambda i: cache[key[i]], reverse=True)

@@ -1,11 +1,13 @@
 """Turns the MITRE ATT&CK STIX file into one chunk per technique, with its tactics and mitigations.
    Reads data/raw/attack.json, skips revoked entries and writes data/processed/attack.jsonl.
+   Also writes attack_renamed.json, which maps old technique codes to the current ones.
    python src/parse_attack.py"""
 import json, re
 from pathlib import Path
 
 SRC = Path("data/raw/attack.json")
 OUT = Path("data/processed/attack.jsonl")
+RENAMED = Path("data/processed/attack_renamed.json")
 
 def attack_ref(obj):
     """Returns (code, url), for example ('T1059', 'https://...')."""
@@ -47,3 +49,19 @@ with OUT.open("w", encoding="utf-8") as f:
     for c in chunks:
         f.write(json.dumps(c, ensure_ascii=False) + "\n")
 print(f"{len(chunks)} techniques -> {OUT}")
+
+# MITRE replaces techniques between versions. People still use the old codes, for example T1562
+next_id = {o["source_ref"]: o["target_ref"] for o in objs
+           if o["type"] == "relationship" and o["relationship_type"] == "revoked-by"}
+renamed = {}
+for o in objs:
+    if o["type"] == "attack-pattern" and o["id"] in next_id:
+        new = o["id"]
+        for _ in range(10):                            # a technique may have been replaced more than once
+            new = next_id.get(new, new)
+        old = attack_ref(o)[0]
+        if new in by_id and old != attack_ref(by_id[new])[0]:
+            renamed[old] = attack_ref(by_id[new])[0]
+renamed = {old: new for old, new in renamed.items() if old not in {c["ref"] for c in chunks}}
+RENAMED.write_text(json.dumps(renamed, indent=0, sort_keys=True), encoding="utf-8")
+print(f"{len(renamed)} old codes -> {RENAMED}")

@@ -23,6 +23,7 @@ DOCS = [
 
 HEADING = re.compile(r"^(?:Άρθρο|Article)\s+(\d+)(?:\s+([Α-ΩΆΈΉΊΌΎΏ].*))?$")
 ANNEX = re.compile(r"^(?:ΠΑΡΑΡΤΗΜΑ|ANNEX)\s+([IVXΙΧ]+)$")
+SIGNED = re.compile(r"^(?:Done at Strasbourg|Στρασβούργο), \d")     # NIS2 ends here, footnotes follow
 PAGE_HEADER = re.compile(r"ΕΦΗΜΕΡΙ.{0,3}\s+.ΗΣ ΚΥΒΕΡΝΗΣΕΩΣ|^(?:\d+\s+)?Τεύχος\s+.{1,3}\s*\d+/")
 
 def read_lines(path):
@@ -61,6 +62,9 @@ def join(lines):
 def split_articles(rows):
     found, cur, last = [], None, 0
     for line, page in rows:
+        if SIGNED.match(line):
+            cur = None                                    # drops everything until the annexes
+            continue
         h, a = HEADING.match(line), ANNEX.match(line)
         n = int(h.group(1)) if h else None
         if h and (n == 1 or last < n <= last + 2):        # only headings in the right order
